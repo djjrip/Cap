@@ -171,5 +171,8 @@ def crop(src, out, x, y, w, h, scale):
 
 
 cmd, args = sys.argv[1], sys.argv[2:]
+if cmd == "pick":
+    print(pick(*args))
+    sys.exit(0)
 {"pick": pick, "stale": stale, "edit": edit, "damage": damage, "info": info, "pill": pill,
  "white": white, "diff": diff, "crop": crop}[cmd](*args)
