@@ -1,0 +1,2080 @@
+{
+ "plan": "noop:1x60",
+ "mic": "default",
+ "sides": [
+  "base",
+  "main",
+  "head"
+ ],
+ "server": "pipewire",
+ "takes": [
+  {
+   "side": "base",
+   "kind": "noop",
+   "mode": "studio",
+   "secs": 60,
+   "idx": 0,
+   "started": true,
+   "stop_seen": true,
+   "stop_to_complete_s": 0.1,
+   "shots": [
+    [
+     3.3,
+     0,
+     null
+    ],
+    [
+     6.6,
+     11,
+     null
+    ],
+    [
+     9.9,
+     1,
+     "shots/noop-studio-60-base-0-002.png"
+    ],
+    [
+     13.2,
+     1,
+     null
+    ],
+    [
+     16.5,
+     1,
+     null
+    ],
+    [
+     19.8,
+     1,
+     null
+    ],
+    [
+     23.1,
+     1,
+     null
+    ],
+    [
+     26.4,
+     1,
+     null
+    ],
+    [
+     29.6,
+     1,
+     null
+    ],
+    [
+     32.9,
+     1,
+     null
+    ],
+    [
+     36.2,
+     1,
+     "shots/noop-studio-60-base-0-010.png"
+    ],
+    [
+     39.5,
+     1,
+     null
+    ],
+    [
+     42.8,
+     1,
+     null
+    ],
+    [
+     46.1,
+     1,
+     null
+    ],
+    [
+     49.4,
+     1,
+     null
+    ],
+    [
+     52.7,
+     1,
+     null
+    ],
+    [
+     56.0,
+     1,
+     null
+    ],
+    [
+     59.3,
+     1,
+     null
+    ],
+    [
+     62.6,
+     1,
+     null
+    ],
+    [
+     65.9,
+     1,
+     null
+    ]
+   ],
+   "t_start_mono": 217.994803223,
+   "events": [
+    "2026-11-29T05:33:58.654411Z  INFO cap_gpui::main_window: auto-record start requested",
+    "2026-11-29T05:34:58.658630Z  INFO cap_gpui::main_window: auto-record stop requested"
+   ],
+   "warnings": 0,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [],
+   "status": {
+    "status": "Complete"
+   },
+   "mic_tracks": {
+    "content/segments/segment-0/audio-input.m4a": {
+     "tone": {
+      "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.33 AM.cap/content/segments/segment-0/audio-input.m4a",
+      "seconds": 59.328,
+      "tone_amp_median": 0.12493,
+      "dropouts": [],
+      "edge_dropouts": [
+       [
+        0.0,
+        20.4
+       ]
+      ],
+      "phase_jumps": [],
+      "edge_jumps": [],
+      "drift_rad_per_block_median": 0.0,
+      "tone_present_fraction": 0.9996
+     },
+     "rms_db": [
+      -21.2,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1
+     ]
+    }
+   },
+   "all_audio": {
+    "content/segments/segment-0/audio-input.m4a": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.33 AM.cap/content/segments/segment-0/audio-input.m4a",
+     "seconds": 59.328,
+     "tone_amp_median": 0.12493,
+     "dropouts": [],
+     "edge_dropouts": [
+      [
+       0.0,
+       20.4
+      ]
+     ],
+     "phase_jumps": [],
+     "edge_jumps": [],
+     "drift_rad_per_block_median": 0.0,
+     "tone_present_fraction": 0.9996
+    },
+    "content/segments/segment-0/display.mp4": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.33 AM.cap/content/segments/segment-0/display.mp4",
+     "seconds": 0.0,
+     "error": "too short"
+    }
+   }
+  },
+  {
+   "side": "main",
+   "kind": "noop",
+   "mode": "studio",
+   "secs": 60,
+   "idx": 0,
+   "started": true,
+   "stop_seen": true,
+   "stop_to_complete_s": 0.0,
+   "shots": [
+    [
+     3.2,
+     11,
+     "shots/noop-studio-60-main-0-000.png"
+    ],
+    [
+     6.5,
+     2,
+     "shots/noop-studio-60-main-0-001.png"
+    ],
+    [
+     9.8,
+     354,
+     "shots/noop-studio-60-main-0-002.png"
+    ],
+    [
+     13.1,
+     354,
+     "shots/noop-studio-60-main-0-003.png"
+    ],
+    [
+     16.4,
+     354,
+     "shots/noop-studio-60-main-0-004.png"
+    ],
+    [
+     19.7,
+     354,
+     "shots/noop-studio-60-main-0-005.png"
+    ],
+    [
+     23.0,
+     354,
+     "shots/noop-studio-60-main-0-006.png"
+    ],
+    [
+     26.3,
+     354,
+     "shots/noop-studio-60-main-0-007.png"
+    ],
+    [
+     29.6,
+     354,
+     "shots/noop-studio-60-main-0-008.png"
+    ],
+    [
+     32.9,
+     354,
+     "shots/noop-studio-60-main-0-009.png"
+    ],
+    [
+     36.2,
+     354,
+     "shots/noop-studio-60-main-0-010.png"
+    ],
+    [
+     39.5,
+     354,
+     "shots/noop-studio-60-main-0-011.png"
+    ],
+    [
+     42.7,
+     354,
+     "shots/noop-studio-60-main-0-012.png"
+    ],
+    [
+     46.0,
+     354,
+     "shots/noop-studio-60-main-0-013.png"
+    ],
+    [
+     49.3,
+     355,
+     "shots/noop-studio-60-main-0-014.png"
+    ],
+    [
+     52.6,
+     355,
+     "shots/noop-studio-60-main-0-015.png"
+    ],
+    [
+     55.9,
+     355,
+     "shots/noop-studio-60-main-0-016.png"
+    ],
+    [
+     59.2,
+     354,
+     "shots/noop-studio-60-main-0-017.png"
+    ],
+    [
+     62.5,
+     354,
+     "shots/noop-studio-60-main-0-018.png"
+    ]
+   ],
+   "t_start_mono": 285.950317548,
+   "events": [
+    "2026-11-29T05:35:06.663349Z  INFO cap_gpui::main_window: auto-record start requested",
+    "2026-11-29T05:35:08.372920Z  WARN cap_gpui::session::input_watch: recording microphone disconnected; recording continues with silence",
+    "2026-11-29T05:36:06.667048Z  INFO cap_gpui::main_window: auto-record stop requested"
+   ],
+   "warnings": 1,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [],
+   "status": {
+    "status": "Complete"
+   },
+   "mic_tracks": {
+    "content/segments/segment-0/audio-input.m4a": {
+     "tone": {
+      "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-main-0/recordings/xmessage (Window) 2026-11-29 05.35 AM.cap/content/segments/segment-0/audio-input.m4a",
+      "seconds": 59.307,
+      "tone_amp_median": 0.12494,
+      "dropouts": [],
+      "edge_dropouts": [
+       [
+        0.0,
+        20.8
+       ],
+       [
+        59.286,
+        20.6
+       ]
+      ],
+      "phase_jumps": [],
+      "edge_jumps": [],
+      "drift_rad_per_block_median": -2e-05,
+      "tone_present_fraction": 0.9992
+     },
+     "rms_db": [
+      -21.2,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1
+     ]
+    }
+   },
+   "all_audio": {
+    "content/segments/segment-0/audio-input.m4a": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-main-0/recordings/xmessage (Window) 2026-11-29 05.35 AM.cap/content/segments/segment-0/audio-input.m4a",
+     "seconds": 59.307,
+     "tone_amp_median": 0.12494,
+     "dropouts": [],
+     "edge_dropouts": [
+      [
+       0.0,
+       20.8
+      ],
+      [
+       59.286,
+       20.6
+      ]
+     ],
+     "phase_jumps": [],
+     "edge_jumps": [],
+     "drift_rad_per_block_median": -2e-05,
+     "tone_present_fraction": 0.9992
+    },
+    "content/segments/segment-0/display.mp4": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-main-0/recordings/xmessage (Window) 2026-11-29 05.35 AM.cap/content/segments/segment-0/display.mp4",
+     "seconds": 0.0,
+     "error": "too short"
+    }
+   }
+  },
+  {
+   "side": "head",
+   "kind": "noop",
+   "mode": "studio",
+   "secs": 60,
+   "idx": 0,
+   "started": true,
+   "stop_seen": true,
+   "stop_to_complete_s": 0.1,
+   "shots": [
+    [
+     3.2,
+     11,
+     null
+    ],
+    [
+     6.5,
+     2,
+     null
+    ],
+    [
+     9.8,
+     2,
+     "shots/noop-studio-60-head-0-002.png"
+    ],
+    [
+     13.1,
+     2,
+     null
+    ],
+    [
+     16.4,
+     2,
+     null
+    ],
+    [
+     19.7,
+     2,
+     null
+    ],
+    [
+     23.0,
+     2,
+     null
+    ],
+    [
+     26.3,
+     2,
+     null
+    ],
+    [
+     29.6,
+     2,
+     null
+    ],
+    [
+     32.9,
+     2,
+     "shots/noop-studio-60-head-0-009.png"
+    ],
+    [
+     36.2,
+     2,
+     null
+    ],
+    [
+     39.5,
+     2,
+     null
+    ],
+    [
+     42.7,
+     2,
+     null
+    ],
+    [
+     46.0,
+     2,
+     null
+    ],
+    [
+     49.3,
+     3,
+     null
+    ],
+    [
+     52.6,
+     3,
+     null
+    ],
+    [
+     55.9,
+     3,
+     null
+    ],
+    [
+     59.2,
+     2,
+     null
+    ],
+    [
+     62.5,
+     2,
+     null
+    ]
+   ],
+   "t_start_mono": 353.934994582,
+   "events": [
+    "2026-11-29T05:36:14.648774Z  INFO cap_gpui::main_window: auto-record start requested",
+    "2026-11-29T05:37:14.652155Z  INFO cap_gpui::main_window: auto-record stop requested"
+   ],
+   "warnings": 0,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [],
+   "status": {
+    "status": "Complete"
+   },
+   "mic_tracks": {
+    "content/segments/segment-0/audio-input.m4a": {
+     "tone": {
+      "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-head-0/recordings/xmessage (Window) 2026-11-29 05.36 AM.cap/content/segments/segment-0/audio-input.m4a",
+      "seconds": 59.285,
+      "tone_amp_median": 0.12493,
+      "dropouts": [],
+      "edge_dropouts": [
+       [
+        0.0,
+        20.8
+       ]
+      ],
+      "phase_jumps": [],
+      "edge_jumps": [],
+      "drift_rad_per_block_median": -1e-05,
+      "tone_present_fraction": 0.9995
+     },
+     "rms_db": [
+      -21.2,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1
+     ]
+    }
+   },
+   "all_audio": {
+    "content/segments/segment-0/audio-input.m4a": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-head-0/recordings/xmessage (Window) 2026-11-29 05.36 AM.cap/content/segments/segment-0/audio-input.m4a",
+     "seconds": 59.285,
+     "tone_amp_median": 0.12493,
+     "dropouts": [],
+     "edge_dropouts": [
+      [
+       0.0,
+       20.8
+      ]
+     ],
+     "phase_jumps": [],
+     "edge_jumps": [],
+     "drift_rad_per_block_median": -1e-05,
+     "tone_present_fraction": 0.9995
+    },
+    "content/segments/segment-0/display.mp4": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-studio-60-head-0/recordings/xmessage (Window) 2026-11-29 05.36 AM.cap/content/segments/segment-0/display.mp4",
+     "seconds": 0.0,
+     "error": "too short"
+    }
+   }
+  },
+  {
+   "side": "base",
+   "kind": "noop",
+   "mode": "instant",
+   "secs": 60,
+   "idx": 0,
+   "started": true,
+   "stop_seen": true,
+   "shots": [
+    [
+     3.2,
+     11,
+     null
+    ],
+    [
+     6.5,
+     1,
+     null
+    ],
+    [
+     9.8,
+     1,
+     "shots/noop-instant-60-base-0-002.png"
+    ],
+    [
+     13.1,
+     1,
+     null
+    ],
+    [
+     16.4,
+     1,
+     null
+    ],
+    [
+     19.7,
+     1,
+     null
+    ],
+    [
+     23.0,
+     1,
+     null
+    ],
+    [
+     26.3,
+     1,
+     null
+    ],
+    [
+     29.6,
+     1,
+     null
+    ],
+    [
+     32.9,
+     1,
+     null
+    ],
+    [
+     36.2,
+     1,
+     null
+    ],
+    [
+     39.5,
+     1,
+     null
+    ],
+    [
+     42.7,
+     1,
+     null
+    ],
+    [
+     46.0,
+     1,
+     "shots/noop-instant-60-base-0-013.png"
+    ],
+    [
+     49.3,
+     1,
+     null
+    ],
+    [
+     52.6,
+     1,
+     null
+    ],
+    [
+     55.9,
+     1,
+     null
+    ],
+    [
+     59.2,
+     1,
+     null
+    ],
+    [
+     62.5,
+     1,
+     null
+    ],
+    [
+     65.8,
+     12,
+     null
+    ],
+    [
+     69.1,
+     12,
+     null
+    ],
+    [
+     72.4,
+     12,
+     null
+    ],
+    [
+     75.7,
+     31,
+     null
+    ],
+    [
+     79.0,
+     31,
+     null
+    ],
+    [
+     82.3,
+     31,
+     null
+    ],
+    [
+     85.6,
+     31,
+     null
+    ],
+    [
+     88.9,
+     31,
+     null
+    ]
+   ],
+   "t_start_mono": 422.111467913,
+   "events": [
+    "2026-11-29T05:37:22.726112Z  INFO cap_gpui::main_window: auto-record start requested",
+    "2026-11-29T05:38:22.730853Z  INFO cap_gpui::main_window: auto-record stop requested"
+   ],
+   "warnings": 0,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [],
+   "upload": {
+    "created": [
+     "verifyvideo0001"
+    ],
+    "confirmations": [
+     {
+      "videoId": "verifyvideo0001",
+      "verification": {
+       "version": 1,
+       "artifact": {
+        "kind": "segments",
+        "manifestSha256": "ab6d71dca49ee449b4b33c8e40cf4d6f415d4cee6c2cede9520d2e4ee8ba71cc"
+       },
+       "requiredAudio": true
+      }
+     }
+    ],
+    "deleted": [],
+    "objects": [
+     {
+      "key": "verifyvideo0001/screenshot/screen-capture.jpg",
+      "bytes": 5811
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/init.mp4",
+      "bytes": 764
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_001.m4s",
+      "bytes": 50243
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_002.m4s",
+      "bytes": 51944
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_003.m4s",
+      "bytes": 52120
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_004.m4s",
+      "bytes": 52651
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_005.m4s",
+      "bytes": 52377
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_006.m4s",
+      "bytes": 52925
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_007.m4s",
+      "bytes": 52724
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_008.m4s",
+      "bytes": 52580
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_009.m4s",
+      "bytes": 52750
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_010.m4s",
+      "bytes": 52531
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_011.m4s",
+      "bytes": 52571
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_012.m4s",
+      "bytes": 52647
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_013.m4s",
+      "bytes": 52662
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_014.m4s",
+      "bytes": 52532
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_015.m4s",
+      "bytes": 52874
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_016.m4s",
+      "bytes": 52631
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_017.m4s",
+      "bytes": 52768
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_018.m4s",
+      "bytes": 52768
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_019.m4s",
+      "bytes": 52599
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_020.m4s",
+      "bytes": 36977
+     },
+     {
+      "key": "verifyvideo0001/segments/manifest.json",
+      "bytes": 1438
+     },
+     {
+      "key": "verifyvideo0001/segments/recording.json",
+      "bytes": 83
+     },
+     {
+      "key": "verifyvideo0001/segments/video/init.mp4",
+      "bytes": 833
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_001.m4s",
+      "bytes": 28344
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_002.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_003.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_004.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_005.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_006.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_007.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_008.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_009.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_010.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_011.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_012.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_013.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_014.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_015.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_016.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_017.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_018.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_019.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_020.m4s",
+      "bytes": 42674
+     }
+    ]
+   },
+   "status": null,
+   "mic_tracks": {
+    "content/output.mp4": {
+     "tone": {
+      "file": "/tmp/rc064-2ug1a0pc/noop-instant-60-base-0/recordings/xmessage (Window) 2026-11-29 05.37 AM.cap/content/output.mp4",
+      "seconds": 59.221,
+      "tone_amp_median": 0.12492,
+      "dropouts": [],
+      "edge_dropouts": [
+       [
+        0.0,
+        38.0
+       ],
+       [
+        59.218,
+        3.4
+       ]
+      ],
+      "phase_jumps": [],
+      "edge_jumps": [],
+      "drift_rad_per_block_median": 3e-05,
+      "tone_present_fraction": 0.9992
+     },
+     "rms_db": [
+      -21.2,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1
+     ]
+    }
+   },
+   "all_audio": {
+    "content/output.mp4": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-instant-60-base-0/recordings/xmessage (Window) 2026-11-29 05.37 AM.cap/content/output.mp4",
+     "seconds": 59.221,
+     "tone_amp_median": 0.12492,
+     "dropouts": [],
+     "edge_dropouts": [
+      [
+       0.0,
+       38.0
+      ],
+      [
+       59.218,
+       3.4
+      ]
+     ],
+     "phase_jumps": [],
+     "edge_jumps": [],
+     "drift_rad_per_block_median": 3e-05,
+     "tone_present_fraction": 0.9992
+    }
+   }
+  },
+  {
+   "side": "main",
+   "kind": "noop",
+   "mode": "instant",
+   "secs": 60,
+   "idx": 0,
+   "started": true,
+   "stop_seen": true,
+   "shots": [
+    [
+     3.2,
+     11,
+     "shots/noop-instant-60-main-0-000.png"
+    ],
+    [
+     6.5,
+     2,
+     "shots/noop-instant-60-main-0-001.png"
+    ],
+    [
+     9.8,
+     354,
+     "shots/noop-instant-60-main-0-002.png"
+    ],
+    [
+     13.1,
+     354,
+     "shots/noop-instant-60-main-0-003.png"
+    ],
+    [
+     16.4,
+     354,
+     "shots/noop-instant-60-main-0-004.png"
+    ],
+    [
+     19.7,
+     354,
+     "shots/noop-instant-60-main-0-005.png"
+    ],
+    [
+     23.0,
+     354,
+     "shots/noop-instant-60-main-0-006.png"
+    ],
+    [
+     26.3,
+     354,
+     "shots/noop-instant-60-main-0-007.png"
+    ],
+    [
+     29.6,
+     354,
+     "shots/noop-instant-60-main-0-008.png"
+    ],
+    [
+     32.8,
+     354,
+     "shots/noop-instant-60-main-0-009.png"
+    ],
+    [
+     36.1,
+     354,
+     "shots/noop-instant-60-main-0-010.png"
+    ],
+    [
+     39.4,
+     354,
+     "shots/noop-instant-60-main-0-011.png"
+    ],
+    [
+     42.7,
+     354,
+     "shots/noop-instant-60-main-0-012.png"
+    ],
+    [
+     46.0,
+     354,
+     "shots/noop-instant-60-main-0-013.png"
+    ],
+    [
+     49.3,
+     355,
+     "shots/noop-instant-60-main-0-014.png"
+    ],
+    [
+     52.6,
+     355,
+     "shots/noop-instant-60-main-0-015.png"
+    ],
+    [
+     55.9,
+     355,
+     "shots/noop-instant-60-main-0-016.png"
+    ],
+    [
+     59.2,
+     354,
+     "shots/noop-instant-60-main-0-017.png"
+    ],
+    [
+     62.5,
+     354,
+     "shots/noop-instant-60-main-0-018.png"
+    ],
+    [
+     65.8,
+     12,
+     "shots/noop-instant-60-main-0-019.png"
+    ],
+    [
+     69.1,
+     31,
+     "shots/noop-instant-60-main-0-020.png"
+    ],
+    [
+     72.4,
+     31,
+     "shots/noop-instant-60-main-0-021.png"
+    ],
+    [
+     75.6,
+     31,
+     "shots/noop-instant-60-main-0-022.png"
+    ],
+    [
+     78.9,
+     31,
+     "shots/noop-instant-60-main-0-023.png"
+    ],
+    [
+     82.2,
+     31,
+     "shots/noop-instant-60-main-0-024.png"
+    ],
+    [
+     85.5,
+     31,
+     "shots/noop-instant-60-main-0-025.png"
+    ],
+    [
+     88.8,
+     31,
+     "shots/noop-instant-60-main-0-026.png"
+    ]
+   ],
+   "t_start_mono": 515.272155937,
+   "events": [
+    "2026-11-29T05:38:55.891985Z  INFO cap_gpui::main_window: auto-record start requested",
+    "2026-11-29T05:38:57.677973Z  WARN cap_gpui::session::input_watch: recording microphone disconnected; recording continues with silence",
+    "2026-11-29T05:39:55.895999Z  INFO cap_gpui::main_window: auto-record stop requested"
+   ],
+   "warnings": 1,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [],
+   "upload": {
+    "created": [
+     "verifyvideo0001"
+    ],
+    "confirmations": [
+     {
+      "videoId": "verifyvideo0001",
+      "verification": {
+       "version": 1,
+       "artifact": {
+        "kind": "segments",
+        "manifestSha256": "c76bf3e47e6ee8ee4438e6168509af2f9495828ab6d39efff48dc532bd040a10"
+       },
+       "requiredAudio": true
+      }
+     }
+    ],
+    "deleted": [],
+    "objects": [
+     {
+      "key": "verifyvideo0001/screenshot/screen-capture.jpg",
+      "bytes": 5811
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/init.mp4",
+      "bytes": 764
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_001.m4s",
+      "bytes": 49365
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_002.m4s",
+      "bytes": 51212
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_003.m4s",
+      "bytes": 51646
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_004.m4s",
+      "bytes": 52070
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_005.m4s",
+      "bytes": 52032
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_006.m4s",
+      "bytes": 52415
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_007.m4s",
+      "bytes": 52262
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_008.m4s",
+      "bytes": 52086
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_009.m4s",
+      "bytes": 52030
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_010.m4s",
+      "bytes": 51889
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_011.m4s",
+      "bytes": 52131
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_012.m4s",
+      "bytes": 52188
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_013.m4s",
+      "bytes": 52158
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_014.m4s",
+      "bytes": 51917
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_015.m4s",
+      "bytes": 52529
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_016.m4s",
+      "bytes": 51939
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_017.m4s",
+      "bytes": 52178
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_018.m4s",
+      "bytes": 52226
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_019.m4s",
+      "bytes": 52169
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_020.m4s",
+      "bytes": 37393
+     },
+     {
+      "key": "verifyvideo0001/segments/manifest.json",
+      "bytes": 1415
+     },
+     {
+      "key": "verifyvideo0001/segments/recording.json",
+      "bytes": 82
+     },
+     {
+      "key": "verifyvideo0001/segments/video/init.mp4",
+      "bytes": 833
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_001.m4s",
+      "bytes": 28344
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_002.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_003.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_004.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_005.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_006.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_007.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_008.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_009.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_010.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_011.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_012.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_013.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_014.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_015.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_016.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_017.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_018.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_019.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_020.m4s",
+      "bytes": 42737
+     }
+    ]
+   },
+   "status": null,
+   "mic_tracks": {
+    "content/output.mp4": {
+     "tone": {
+      "file": "/tmp/rc064-2ug1a0pc/noop-instant-60-main-0/recordings/xmessage (Window) 2026-11-29 05.38 AM.cap/content/output.mp4",
+      "seconds": 59.264,
+      "tone_amp_median": 0.12493,
+      "dropouts": [],
+      "edge_dropouts": [
+       [
+        0.0,
+        39.9
+       ]
+      ],
+      "phase_jumps": [],
+      "edge_jumps": [],
+      "drift_rad_per_block_median": 2e-05,
+      "tone_present_fraction": 0.9992
+     },
+     "rms_db": [
+      -21.3,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1
+     ]
+    }
+   },
+   "all_audio": {
+    "content/output.mp4": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-instant-60-main-0/recordings/xmessage (Window) 2026-11-29 05.38 AM.cap/content/output.mp4",
+     "seconds": 59.264,
+     "tone_amp_median": 0.12493,
+     "dropouts": [],
+     "edge_dropouts": [
+      [
+       0.0,
+       39.9
+      ]
+     ],
+     "phase_jumps": [],
+     "edge_jumps": [],
+     "drift_rad_per_block_median": 2e-05,
+     "tone_present_fraction": 0.9992
+    }
+   }
+  },
+  {
+   "side": "head",
+   "kind": "noop",
+   "mode": "instant",
+   "secs": 60,
+   "idx": 0,
+   "started": true,
+   "stop_seen": true,
+   "shots": [
+    [
+     3.2,
+     11,
+     null
+    ],
+    [
+     6.5,
+     2,
+     null
+    ],
+    [
+     9.8,
+     2,
+     "shots/noop-instant-60-head-0-002.png"
+    ],
+    [
+     13.1,
+     2,
+     null
+    ],
+    [
+     16.4,
+     2,
+     null
+    ],
+    [
+     19.7,
+     2,
+     null
+    ],
+    [
+     23.0,
+     2,
+     null
+    ],
+    [
+     26.3,
+     2,
+     null
+    ],
+    [
+     29.6,
+     2,
+     null
+    ],
+    [
+     32.8,
+     2,
+     null
+    ],
+    [
+     36.1,
+     2,
+     null
+    ],
+    [
+     39.4,
+     2,
+     null
+    ],
+    [
+     42.7,
+     2,
+     null
+    ],
+    [
+     46.0,
+     2,
+     "shots/noop-instant-60-head-0-013.png"
+    ],
+    [
+     49.3,
+     3,
+     null
+    ],
+    [
+     52.6,
+     3,
+     null
+    ],
+    [
+     55.9,
+     3,
+     null
+    ],
+    [
+     59.2,
+     2,
+     null
+    ],
+    [
+     62.5,
+     2,
+     null
+    ],
+    [
+     65.8,
+     12,
+     null
+    ],
+    [
+     69.1,
+     31,
+     null
+    ],
+    [
+     72.3,
+     31,
+     null
+    ],
+    [
+     75.6,
+     31,
+     null
+    ],
+    [
+     78.9,
+     31,
+     null
+    ],
+    [
+     82.2,
+     31,
+     null
+    ],
+    [
+     85.5,
+     31,
+     null
+    ],
+    [
+     88.8,
+     31,
+     null
+    ]
+   ],
+   "t_start_mono": 608.398730434,
+   "events": [
+    "2026-11-29T05:40:29.013279Z  INFO cap_gpui::main_window: auto-record start requested",
+    "2026-11-29T05:41:29.017555Z  INFO cap_gpui::main_window: auto-record stop requested"
+   ],
+   "warnings": 0,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [],
+   "upload": {
+    "created": [
+     "verifyvideo0001"
+    ],
+    "confirmations": [
+     {
+      "videoId": "verifyvideo0001",
+      "verification": {
+       "version": 1,
+       "artifact": {
+        "kind": "segments",
+        "manifestSha256": "c362e05a0aad4485b45412182324d2b4e3ffb1186efb74743ea1a35473570a33"
+       },
+       "requiredAudio": true
+      }
+     }
+    ],
+    "deleted": [],
+    "objects": [
+     {
+      "key": "verifyvideo0001/screenshot/screen-capture.jpg",
+      "bytes": 5811
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/init.mp4",
+      "bytes": 764
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_001.m4s",
+      "bytes": 50896
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_002.m4s",
+      "bytes": 52157
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_003.m4s",
+      "bytes": 52502
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_004.m4s",
+      "bytes": 52903
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_005.m4s",
+      "bytes": 52912
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_006.m4s",
+      "bytes": 53142
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_007.m4s",
+      "bytes": 52996
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_008.m4s",
+      "bytes": 52682
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_009.m4s",
+      "bytes": 52889
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_010.m4s",
+      "bytes": 52859
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_011.m4s",
+      "bytes": 52931
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_012.m4s",
+      "bytes": 53013
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_013.m4s",
+      "bytes": 52981
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_014.m4s",
+      "bytes": 52824
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_015.m4s",
+      "bytes": 53157
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_016.m4s",
+      "bytes": 52837
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_017.m4s",
+      "bytes": 52907
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_018.m4s",
+      "bytes": 52901
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_019.m4s",
+      "bytes": 52809
+     },
+     {
+      "key": "verifyvideo0001/segments/audio/segment_020.m4s",
+      "bytes": 37973
+     },
+     {
+      "key": "verifyvideo0001/segments/manifest.json",
+      "bytes": 1450
+     },
+     {
+      "key": "verifyvideo0001/segments/recording.json",
+      "bytes": 77
+     },
+     {
+      "key": "verifyvideo0001/segments/video/init.mp4",
+      "bytes": 833
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_001.m4s",
+      "bytes": 28344
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_002.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_003.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_004.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_005.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_006.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_007.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_008.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_009.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_010.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_011.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_012.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_013.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_014.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_015.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_016.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_017.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_018.m4s",
+      "bytes": 21949
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_019.m4s",
+      "bytes": 44186
+     },
+     {
+      "key": "verifyvideo0001/segments/video/segment_020.m4s",
+      "bytes": 20533
+     }
+    ]
+   },
+   "status": null,
+   "mic_tracks": {
+    "content/output.mp4": {
+     "tone": {
+      "file": "/tmp/rc064-2ug1a0pc/noop-instant-60-head-0/recordings/xmessage (Window) 2026-11-29 05.40 AM.cap/content/output.mp4",
+      "seconds": 59.264,
+      "tone_amp_median": 0.12493,
+      "dropouts": [],
+      "edge_dropouts": [
+       [
+        0.0,
+        36.8
+       ],
+       [
+        59.26,
+        4.2
+       ]
+      ],
+      "phase_jumps": [],
+      "edge_jumps": [],
+      "drift_rad_per_block_median": -1e-05,
+      "tone_present_fraction": 0.9992
+     },
+     "rms_db": [
+      -21.2,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1,
+      -21.1
+     ]
+    }
+   },
+   "all_audio": {
+    "content/output.mp4": {
+     "file": "/tmp/rc064-2ug1a0pc/noop-instant-60-head-0/recordings/xmessage (Window) 2026-11-29 05.40 AM.cap/content/output.mp4",
+     "seconds": 59.264,
+     "tone_amp_median": 0.12493,
+     "dropouts": [],
+     "edge_dropouts": [
+      [
+       0.0,
+       36.8
+      ],
+      [
+       59.26,
+       4.2
+      ]
+     ],
+     "phase_jumps": [],
+     "edge_jumps": [],
+     "drift_rad_per_block_median": -1e-05,
+     "tone_present_fraction": 0.9992
+    }
+   }
+  }
+ ]
+}
