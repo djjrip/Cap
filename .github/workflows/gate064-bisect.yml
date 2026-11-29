@@ -1,0 +1,111 @@
+name: gate064 delta export bisect (Windows CLI, 0.6.3..pin merges)
+
+on:
+  push:
+    branches: ["ci/gate064-bisect"]
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: cli ${{ matrix.ref.name }}
+    strategy:
+      fail-fast: false
+      max-parallel: 25
+      matrix:
+        ref:
+          - name: pr4454
+            sha: cf4e02c122651b1a732be14bd71c6e72bf94547c
+          - name: pr4532
+            sha: 11ea64546ab70fc85b6625801d1507f0c6c2ed9f
+          - name: pr4550
+            sha: 6536465fd886fc85bf7f5ceadb1f3385acf05c12
+          - name: pr4548
+            sha: 1f49166e7a29719311aba336aec31f880e9ee614
+          - name: pr4513
+            sha: 35983e1e299929167761db44874bf4290882950d
+          - name: pr4514
+            sha: 635ac81b36b2924998ee8055fb3102ddb8d32f77
+          - name: pr4507
+            sha: 9df9f836bd70eb0919d20531034749a8fb56bfb5
+          - name: pr4496
+            sha: d9adc10c5b796bf427be7f008d9f2bf399c9d9c9
+          - name: pr4465
+            sha: 6103c2afa4dac6872ec4e6ab8fd9ff18784d4266
+          - name: pr4439
+            sha: e69ffe5e6b0758caa2975fabf38b18276d4aa316
+          - name: pr4421
+            sha: bab0cd9223b6ce01210b7e132ea4059709173b51
+          - name: pr4420
+            sha: 5c342a0fb8277a99b589f35c9e40d4308fe0e157
+          - name: pr4405
+            sha: beb537fe6c825d4023225ca4d0c928b5d6199981
+          - name: pr4333
+            sha: 66a6bef12cad8722111ee6f1bac346f8684a7080
+          - name: pr4384
+            sha: 1627eb0343281c6cf20635bb7ee849ef87543580
+          - name: pr4398
+            sha: 0b5171276ba19ee3974489016de18308b933c690
+          - name: pr4394
+            sha: 9badfb11c6a0c22f7ee7ac17f838b3a0d6a2507b
+          - name: pr4332
+            sha: ee4b9717a996af15151323d200f99e300a078355
+          - name: pr4393
+            sha: 5b07a0ba15bb95911a6d3635ababfea733a1dc06
+          - name: pr4389
+            sha: ab921e4a5ae11644ec80d791448ad0ffe24276c6
+          - name: pr4385
+            sha: a22f7d24ed60c9488f16bb38ba406dfb2fae0be4
+          - name: pr4383
+            sha: ea4a2c0ae38b75cf0c990bc32d77170292957fcc
+          - name: pr4366
+            sha: f1eff6522cd44565e86600225581d722e2bbbd40
+          - name: pr4362
+            sha: 44b4e2d985cd290e27dcaf2a7f3e4dc70072456e
+    runs-on: blacksmith-8vcpu-windows-2025
+    timeout-minutes: 120
+    env:
+      TARGET: x86_64-pc-windows-msvc
+      CARGO_PROFILE_RELEASE_DEBUG: "0"
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.88.0
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Native deps
+        shell: bash
+        env:
+          RUST_TARGET_TRIPLE: x86_64-pc-windows-msvc
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          if ! env -u PSModulePath node scripts/setup.js; then
+            echo "setup.js failed; retrying with the NuGet ONNX setup (rc064/setup-base.js)"
+            gh api "repos/${{ github.repository }}/contents/rc064/setup-base.js?ref=ci/gate064-app-probe" -H "Accept: application/vnd.github.raw" > scripts/setup.js
+            env -u PSModulePath node scripts/setup.js
+          fi
+      - name: Build release CLI
+        shell: bash
+        run: cargo build --release -p cap --target "$TARGET"
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          pkg="$RUNNER_TEMP/pkg"; mkdir -p "$pkg/bin"
+          rel="target/$TARGET/release"
+          git rev-parse HEAD > "$pkg/commit.txt"
+          cp "$rel/cap.exe" "$pkg/bin/"
+          for d in target/ffmpeg/bin target/native-deps/dxc target/native-deps/onnxruntime/lib target/native-deps/vcruntime "$rel"; do
+            if [ -d "$d" ]; then find "$d" -maxdepth 1 -iname '*.dll' -exec cp {} "$pkg/bin/" \; ; fi
+          done
+          (cd "$pkg" && tar -czf "../cli-${{ matrix.ref.name }}.tgz" .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-${{ matrix.ref.name }}
+          path: ${{ runner.temp }}/cli-${{ matrix.ref.name }}.tgz
+          retention-days: 3
