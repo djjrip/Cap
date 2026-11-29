@@ -1,0 +1,6 @@
+[W][00654.189061] spa.audioconvert | [  audioconvert.c: 3003 impl_node_process()] 0x5642a1c64110: (0 suppressed) out of buffers on port 0 2
+[W][01049.121516] spa.audioconvert | [  audioconvert.c: 3003 impl_node_process()] 0x5642a1c64110: (0 suppressed) out of buffers on port 0 2
+[W][01142.837641] spa.audioconvert | [  audioconvert.c: 3003 impl_node_process()] 0x5642a1c64110: (0 suppressed) out of buffers on port 0 2
+[W][01666.813359] spa.audioconvert | [  audioconvert.c: 3003 impl_node_process()] 0x5642a1d416b0: (0 suppressed) out of buffers on port 0 2
+[W][01735.526730] spa.audioconvert | [  audioconvert.c: 3003 impl_node_process()] 0x5642a1d416b0: (0 suppressed) out of buffers on port 0 2
+[W][02026.028443] spa.audioconvert | [  audioconvert.c: 3003 impl_node_process()] 0x5642a1c8f4b0: (0 suppressed) out of buffers on port 0 2
