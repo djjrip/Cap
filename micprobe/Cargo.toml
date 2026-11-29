@@ -1,0 +1,10 @@
+[package]
+name = "micprobe"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cpal = { git = "https://github.com/CapSoftware/cpal", rev = "a8c4b41d719b" }
+
+[profile.release]
+debug = false

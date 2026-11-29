@@ -1,0 +1,59 @@
+name: micwarn probe (is_connected on an in-use ALSA PCM)
+
+on:
+  push:
+    branches: ["ci/micwarn-rig"]
+    paths: ["micwarn/probe-trigger"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: probe ${{ matrix.server }}
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [pulseaudio, pipewire]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.95.0
+      - name: Build probe
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libasound2-dev >/dev/null
+          cargo build --release --manifest-path micprobe/Cargo.toml
+      - name: Sound server
+        run: bash micwarn/audio.sh setup ${{ matrix.server }}
+      - name: Loopback card
+        run: bash micwarn/audio.sh loop-setup
+      - name: Probe
+        run: |
+          set -uo pipefail
+          P=micprobe/target/release/micprobe
+          S=$(cat micwarn/probe-seconds 2>/dev/null || echo 120)
+          bash micwarn/audio.sh stim 3600
+          run() { echo "== $*"; timeout $((S + 60)) "$P" "$@" "$S" 1000 2>&1 | tail -n 40; }
+          names="pulse default"
+          aplay -L | grep -qx pipewire && names="$names pipewire"
+          aplay -L | grep -qx jack && names="$names jack"
+          aplay -L | grep -qx oss && names="$names oss"
+          echo "software PCMs here: $names"
+          for n in $names; do
+            run none "$n"
+            run "$n" "$n"
+          done
+          echo "== under load (stress-ng --cpu $(nproc))"
+          stress-ng --cpu "$(nproc)" --timeout $((S * 3)) >/dev/null 2>&1 &
+          run pulse pulse
+          run none pulse
+          kill %% 2>/dev/null || true
+          if [ "${LOOP:-}" = 1 ]; then
+            bash micwarn/audio.sh loop-stim 3600
+            arecord -L | grep -i loopback | head -5 || true
+            run plughw:Loopback,1,0 plughw:Loopback,1,0
+            run none plughw:Loopback,1,0
+          fi
+          pactl list short sources || true
