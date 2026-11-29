@@ -1,0 +1,1 @@
+[W][01446.299274] spa.audioconvert | [  audioconvert.c: 3003 impl_node_process()] 0x55c9e7672110: (0 suppressed) out of buffers on port 0 2
