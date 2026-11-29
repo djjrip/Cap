@@ -1,0 +1,64 @@
+2026-11-29T05:06:18.211715Z  INFO cap_gpui::startup: Cap starting version="0.6.3" pid=21398 executable=/home/runner/work/_temp/apps/diag/bin/cap-gpui
+2026-11-29T05:06:18.217712Z  INFO cap_gpui::linux_portal_id: the portals did not take Cap's app id error=ZBus Error: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files attempt=1
+2026-11-29T05:06:18.626796Z  INFO cap_gpui::hotkeys: global hotkeys registered count=0
+2026-11-29T05:06:18.626915Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=false dock_visible=false show=true policy=-1
+2026-11-29T05:06:18.628789Z  INFO cap_gpui: main window opened
+2026-11-29T05:06:18.709209Z  INFO cap_gpui::main_window: enumerated capture devices cameras=2 microphones=3 displays=1 windows=1
+2026-11-29T05:06:18.718355Z  INFO cap_recording::feeds::microphone: 🎤 Building stream (id 0, label 'default') with config: rate=44100, channels=1, format=I32, buffer_size=default
+2026-11-29T05:06:18.807091Z  INFO cap_recording::feeds::microphone: 🎤 First audio callback - data size: 7412 bytes, frames: 1853, format: I32, rate: 44100
+2026-11-29T05:06:19.014989Z  INFO cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=8294464
+2026-11-29T05:06:19.141009Z  INFO cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=1800064
+2026-11-29T05:06:20.645965Z  INFO cap_gpui::main_window: auto-record microphone mic=default
+2026-11-29T05:06:21.643704Z  INFO cap_gpui::app_windows: launch render warmup finished fonts_ms=17.965750999999997 renderer_ms=None
+2026-11-29T05:06:22.146963Z  INFO cap_gpui::main_window: auto window target app=xmessage title=xmessage
+2026-11-29T05:06:22.439647Z  INFO cap_gpui::main_window: auto window target app=xmessage title=xmessage
+2026-11-29T05:06:22.838659Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=true dock_visible=false show=true policy=-1
+2026-11-29T05:06:24.038993Z  INFO cap_gpui::main_window: auto-record start requested
+2026-11-29T05:06:24.048749Z  INFO cap_gpui::target_overlay: overlay start pressed target="Window"
+2026-11-29T05:06:24.303523Z  INFO cap_gpui::recording: starting recording dir=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap
+2026-11-29T05:06:24.315306Z  INFO studio_recording:segment{index=0}: cap_recording::sources::screen_capture: Screen capture configured crop_bounds=Some(PhysicalBounds { position: PhysicalPosition { x: 501.0, y: 320.0 }, size: PhysicalSize { width: 900.0, height: 500.0 } }) display_physical_size=Some(PhysicalSize { width: 1920.0, height: 1080.0 }) native_output_width=900.0 native_output_height=500.0 output_width=900.0 output_height=500.0
+2026-11-29T05:06:24.315794Z  INFO studio_recording:segment{index=0}:screen-out: cap_recording::output_pipeline::core: Built pipeline for output /tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/content/segments/segment-0/display
+2026-11-29T05:06:24.315972Z  INFO studio_recording:segment{index=0}:mic-out: cap_recording::sources::microphone: Microphone source configured device=default source_rate=44100 source_channels=1 source_format=I32(Packed) target_rate=48000 target_channels=1 target_format=F32(Packed)
+2026-11-29T05:06:24.317376Z  INFO studio_recording:segment{index=0}:mic-out: cap_recording::output_pipeline::core: Built pipeline for output /tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/content/segments/segment-0/audio-input.m4a
+2026-11-29T05:06:24.322432Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=1800064
+2026-11-29T05:06:24.327743Z  INFO studio_recording:segment{index=0}: cap_recording::studio_recording: pipeline playing
+2026-11-29T05:06:24.332291Z  INFO cap_gpui::app_sounds::recording_start_sound::fallback: Recording start cue playing
+2026-11-29T05:06:24.351216Z  INFO cap_recording::sources::microphone: Microphone: creating resampler for source→target source_rate=44100 source_channels=1 source_format=I32 target_rate=48000 target_channels=1 target_format=F32(Packed)
+2026-11-29T05:06:24.416349Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=true dock_visible=false show=true policy=-1
+2026-11-29T05:06:24.867346Z  INFO cap_gpui::app_sounds::recording_start_sound::fallback: Recording start cue finished played_back_after_ms=535
+2026-11-29T05:06:24.867409Z  INFO cap_recording::output_pipeline::start_gate: Recording start gate armed primed_for_ms=566
+2026-11-29T05:06:24.867939Z  INFO cap_gpui::session: recording started dir=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap
+2026-11-29T05:06:24.874117Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: Start gate admitted first video frame held_frames=33 admitted_after_arm_ms=6.684286
+2026-11-29T05:06:24.888571Z  INFO cap_recording::cursor: Saved cursor image path=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/content/cursors/cursor_0.png
+2026-11-29T05:06:24.889195Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::ffmpeg: Started segmented video encoder path=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/content/segments/segment-0/display
+2026-11-29T05:06:24.905984Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Start gate admitted first audio frame held_frames=13 admitted_after_arm_ms=38.433246
+2026-11-29T05:06:24.965768Z  INFO cap_gpui::app_windows: shared wgpu device ready elapsed_ms=97.680626 software=true
+2026-11-29T05:07:24.055676Z  INFO cap_gpui::main_window: auto-record main window while recording visible=false minimized=false
+2026-11-29T05:07:24.055738Z  INFO cap_gpui::main_window: auto-record stop requested
+2026-11-29T05:07:24.056088Z  INFO cap_recording::studio_recording: pipeline shutting down
+2026-11-29T05:07:24.056147Z  INFO studio_recording:segment{index=0}:screen-out:{task="capture-video"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:07:24.056195Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video cancelled, draining remaining frames from channel
+2026-11-29T05:07:24.056247Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:07:24.072543Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::sources::screen_capture::linux: Linux X11 capture stopped sent=3585 dropped=0 elapsed_ms=59750
+2026-11-29T05:07:24.074689Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::output_pipeline::core: Task finished
+2026-11-29T05:07:24.076548Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video drain complete: 1 frames processed, 0 errors (limit hit: false) in 20.344156ms
+2026-11-29T05:07:24.076972Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video finished after cancellation, total 3552 frames
+2026-11-29T05:07:24.076990Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:07:24.094802Z  INFO cap_recording::studio_recording: Studio capture pipelines stopped elapsed_ms=38.699752
+2026-11-29T05:07:24.094878Z  INFO cap_recording::cursor: cursor recorder done
+2026-11-29T05:07:24.095319Z  INFO cap_recording::studio_recording: pipeline shutdown
+2026-11-29T05:07:24.108170Z  INFO cap_gpui::recording: Studio capture shutdown acknowledged; finalization starting
+2026-11-29T05:07:24.108888Z  INFO cap_gpui::session: Studio capture stopped; editor preparation can begin path=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap
+2026-11-29T05:07:24.120859Z  INFO cap_recording::recording_finalization: Found 1 fragmented segments in "/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap" with estimated duration 0ns
+2026-11-29T05:07:24.140700Z  INFO cap_recording::recording_finalization: Found 1 fragmented segments in "/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/.recovery-b47efe2e-6da7-4ab4-a9e8-7ce5f9a0ed55/staged" with estimated duration 0ns
+2026-11-29T05:07:24.186152Z  INFO cap_recording::recording_finalization: Concatenating 18 M4S display segments with init to "/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/.recovery-b47efe2e-6da7-4ab4-a9e8-7ce5f9a0ed55/staged/content/segments/segment-0/display.mp4"
+2026-11-29T05:07:24.203108Z  INFO cap_recording::recording_finalization: Validating finalized display video: "/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/.recovery-b47efe2e-6da7-4ab4-a9e8-7ce5f9a0ed55/staged/content/segments/segment-0/display.mp4"
+2026-11-29T05:07:24.276972Z  INFO cap_recording::recording_finalization: Created project configuration with timeline for finalized recording
+2026-11-29T05:07:24.277011Z  INFO cap_recording::recording_finalization: Successfully finalized fragmented recording at "/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/.recovery-b47efe2e-6da7-4ab4-a9e8-7ce5f9a0ed55/staged"
+2026-11-29T05:07:24.296141Z  INFO cap_gpui::recording: bridged camera blur into the project config mode="off"
+2026-11-29T05:07:24.297489Z  INFO cap_gpui::recording: Studio stop remux complete elapsed_ms=189.28995400000002
+2026-11-29T05:07:24.304129Z  INFO cap_recording::recovery::retirement: Retired original media after final preparing reader closed path=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/.recovery-b47efe2e-6da7-4ab4-a9e8-7ce5f9a0ed55
+2026-11-29T05:07:24.319191Z  INFO cap_gpui::recording: wrote recording thumbnail path=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap/screenshots/display.jpg
+2026-11-29T05:07:24.319248Z  INFO cap_gpui::recording: Studio stop thumbnail complete elapsed_ms=21.443222000000002
+2026-11-29T05:07:24.320574Z  INFO cap_gpui::app_windows: editor window opened path=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap
+2026-11-29T05:07:24.324464Z  INFO cap_gpui::app_windows: preparing editor shell created path=/tmp/rc064-larm3gbh/noop-studio-60-diag-1/recordings/xmessage (Window) 2026-11-29 05.06 AM.cap
