@@ -1,0 +1,863 @@
+{
+ "plan": "noop:1x60",
+ "mic": "",
+ "sides": [
+  "main",
+  "head"
+ ],
+ "server": "pulseaudio",
+ "takes": [
+  {
+   "side": "main",
+   "kind": "noop",
+   "mode": "studio",
+   "secs": 60,
+   "idx": 0,
+   "started": false,
+   "stop_seen": false,
+   "shots": [
+    [
+     3.2,
+     0,
+     null
+    ],
+    [
+     6.6,
+     11,
+     null
+    ],
+    [
+     9.9,
+     11,
+     "shots/noop-studio-60-main-0-002.png"
+    ],
+    [
+     13.2,
+     0,
+     null
+    ],
+    [
+     16.5,
+     0,
+     null
+    ],
+    [
+     19.8,
+     0,
+     null
+    ],
+    [
+     23.1,
+     0,
+     null
+    ],
+    [
+     26.4,
+     0,
+     null
+    ],
+    [
+     29.7,
+     0,
+     null
+    ],
+    [
+     32.9,
+     0,
+     null
+    ],
+    [
+     36.2,
+     0,
+     null
+    ],
+    [
+     39.5,
+     0,
+     null
+    ],
+    [
+     42.8,
+     0,
+     null
+    ],
+    [
+     46.1,
+     0,
+     null
+    ],
+    [
+     49.4,
+     0,
+     null
+    ],
+    [
+     52.7,
+     0,
+     null
+    ],
+    [
+     56.0,
+     0,
+     null
+    ],
+    [
+     59.3,
+     0,
+     null
+    ],
+    [
+     62.6,
+     0,
+     "shots/noop-studio-60-main-0-018.png"
+    ],
+    [
+     65.9,
+     0,
+     null
+    ],
+    [
+     69.2,
+     0,
+     null
+    ],
+    [
+     72.5,
+     0,
+     null
+    ],
+    [
+     75.8,
+     0,
+     null
+    ],
+    [
+     79.1,
+     0,
+     null
+    ],
+    [
+     82.4,
+     0,
+     null
+    ],
+    [
+     85.7,
+     0,
+     null
+    ],
+    [
+     89.0,
+     0,
+     null
+    ],
+    [
+     92.3,
+     0,
+     null
+    ],
+    [
+     95.6,
+     0,
+     null
+    ],
+    [
+     98.9,
+     0,
+     null
+    ],
+    [
+     102.2,
+     0,
+     null
+    ],
+    [
+     105.5,
+     0,
+     null
+    ],
+    [
+     108.8,
+     0,
+     null
+    ],
+    [
+     112.1,
+     0,
+     null
+    ],
+    [
+     115.3,
+     0,
+     null
+    ],
+    [
+     118.6,
+     0,
+     null
+    ]
+   ],
+   "t_start_mono": null,
+   "events": [],
+   "warnings": 0,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [
+    "2026-11-29T05:14:27.802938Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:29.803335Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:31.803864Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:33.804311Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:35.804524Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:37.805061Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:39.805293Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:41.805546Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:43.806054Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:45.806481Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:47.807150Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:14:49.807675Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\""
+   ]
+  },
+  {
+   "side": "head",
+   "kind": "noop",
+   "mode": "studio",
+   "secs": 60,
+   "idx": 0,
+   "started": false,
+   "stop_seen": false,
+   "shots": [
+    [
+     3.2,
+     11,
+     null
+    ],
+    [
+     6.5,
+     11,
+     null
+    ],
+    [
+     9.8,
+     0,
+     "shots/noop-studio-60-head-0-002.png"
+    ],
+    [
+     13.1,
+     0,
+     null
+    ],
+    [
+     16.4,
+     0,
+     null
+    ],
+    [
+     19.7,
+     0,
+     null
+    ],
+    [
+     23.0,
+     0,
+     null
+    ],
+    [
+     26.3,
+     0,
+     null
+    ],
+    [
+     29.6,
+     0,
+     null
+    ],
+    [
+     32.9,
+     0,
+     null
+    ],
+    [
+     36.2,
+     0,
+     null
+    ],
+    [
+     39.5,
+     0,
+     null
+    ],
+    [
+     42.8,
+     0,
+     null
+    ],
+    [
+     46.1,
+     0,
+     null
+    ],
+    [
+     49.4,
+     0,
+     null
+    ],
+    [
+     52.7,
+     0,
+     null
+    ],
+    [
+     56.0,
+     0,
+     null
+    ],
+    [
+     59.3,
+     0,
+     null
+    ],
+    [
+     62.6,
+     0,
+     "shots/noop-studio-60-head-0-018.png"
+    ],
+    [
+     65.9,
+     0,
+     null
+    ],
+    [
+     69.1,
+     0,
+     null
+    ],
+    [
+     72.4,
+     0,
+     null
+    ],
+    [
+     75.7,
+     0,
+     null
+    ],
+    [
+     79.0,
+     0,
+     null
+    ],
+    [
+     82.3,
+     0,
+     null
+    ],
+    [
+     85.6,
+     0,
+     null
+    ],
+    [
+     88.9,
+     0,
+     null
+    ],
+    [
+     92.2,
+     0,
+     null
+    ],
+    [
+     95.5,
+     0,
+     null
+    ],
+    [
+     98.8,
+     0,
+     null
+    ],
+    [
+     102.1,
+     0,
+     null
+    ],
+    [
+     105.4,
+     0,
+     null
+    ],
+    [
+     108.7,
+     0,
+     null
+    ],
+    [
+     112.0,
+     0,
+     null
+    ],
+    [
+     115.3,
+     0,
+     null
+    ],
+    [
+     118.6,
+     0,
+     null
+    ]
+   ],
+   "t_start_mono": null,
+   "events": [],
+   "warnings": 0,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [
+    "2026-11-29T05:16:24.856970Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:26.857194Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:28.857447Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:30.857907Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:32.858290Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:34.858630Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:36.859044Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:38.859565Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:40.859994Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:42.860448Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:44.860822Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:16:46.861410Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\""
+   ]
+  },
+  {
+   "side": "main",
+   "kind": "noop",
+   "mode": "instant",
+   "secs": 60,
+   "idx": 0,
+   "started": false,
+   "stop_seen": false,
+   "shots": [
+    [
+     3.2,
+     11,
+     null
+    ],
+    [
+     6.5,
+     11,
+     null
+    ],
+    [
+     9.8,
+     0,
+     "shots/noop-instant-60-main-0-002.png"
+    ],
+    [
+     13.1,
+     0,
+     null
+    ],
+    [
+     16.4,
+     0,
+     null
+    ],
+    [
+     19.7,
+     0,
+     null
+    ],
+    [
+     23.0,
+     0,
+     null
+    ],
+    [
+     26.3,
+     0,
+     null
+    ],
+    [
+     29.6,
+     0,
+     null
+    ],
+    [
+     32.9,
+     0,
+     null
+    ],
+    [
+     36.2,
+     0,
+     null
+    ],
+    [
+     39.5,
+     0,
+     null
+    ],
+    [
+     42.8,
+     0,
+     null
+    ],
+    [
+     46.1,
+     0,
+     null
+    ],
+    [
+     49.4,
+     0,
+     null
+    ],
+    [
+     52.7,
+     0,
+     null
+    ],
+    [
+     56.0,
+     0,
+     null
+    ],
+    [
+     59.3,
+     0,
+     null
+    ],
+    [
+     62.6,
+     0,
+     "shots/noop-instant-60-main-0-018.png"
+    ],
+    [
+     65.9,
+     0,
+     null
+    ],
+    [
+     69.2,
+     0,
+     null
+    ],
+    [
+     72.5,
+     0,
+     null
+    ],
+    [
+     75.8,
+     0,
+     null
+    ],
+    [
+     79.1,
+     0,
+     null
+    ],
+    [
+     82.3,
+     0,
+     null
+    ],
+    [
+     85.6,
+     0,
+     null
+    ],
+    [
+     88.9,
+     0,
+     null
+    ],
+    [
+     92.2,
+     0,
+     null
+    ],
+    [
+     95.5,
+     0,
+     null
+    ],
+    [
+     98.8,
+     0,
+     null
+    ],
+    [
+     102.1,
+     0,
+     null
+    ],
+    [
+     105.4,
+     0,
+     null
+    ],
+    [
+     108.7,
+     0,
+     null
+    ],
+    [
+     112.0,
+     0,
+     null
+    ],
+    [
+     115.3,
+     0,
+     null
+    ],
+    [
+     118.6,
+     0,
+     null
+    ]
+   ],
+   "t_start_mono": null,
+   "events": [],
+   "warnings": 0,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [
+    "2026-11-29T05:18:25.079937Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:27.080265Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:29.080780Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:31.081365Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:33.081841Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:35.082183Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:37.082577Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:39.083105Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:41.083790Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:43.084383Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:45.084838Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:18:47.085120Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\""
+   ],
+   "upload": {
+    "created": [],
+    "confirmations": [],
+    "deleted": [],
+    "objects": []
+   }
+  },
+  {
+   "side": "head",
+   "kind": "noop",
+   "mode": "instant",
+   "secs": 60,
+   "idx": 0,
+   "started": false,
+   "stop_seen": false,
+   "shots": [
+    [
+     3.2,
+     11,
+     null
+    ],
+    [
+     6.5,
+     11,
+     null
+    ],
+    [
+     9.8,
+     0,
+     "shots/noop-instant-60-head-0-002.png"
+    ],
+    [
+     13.1,
+     0,
+     null
+    ],
+    [
+     16.4,
+     0,
+     null
+    ],
+    [
+     19.7,
+     0,
+     null
+    ],
+    [
+     23.0,
+     0,
+     null
+    ],
+    [
+     26.3,
+     0,
+     null
+    ],
+    [
+     29.6,
+     0,
+     null
+    ],
+    [
+     32.9,
+     0,
+     null
+    ],
+    [
+     36.2,
+     0,
+     null
+    ],
+    [
+     39.5,
+     0,
+     null
+    ],
+    [
+     42.8,
+     0,
+     null
+    ],
+    [
+     46.1,
+     0,
+     null
+    ],
+    [
+     49.4,
+     0,
+     null
+    ],
+    [
+     52.7,
+     0,
+     null
+    ],
+    [
+     56.0,
+     0,
+     null
+    ],
+    [
+     59.3,
+     0,
+     null
+    ],
+    [
+     62.6,
+     0,
+     "shots/noop-instant-60-head-0-018.png"
+    ],
+    [
+     65.9,
+     0,
+     null
+    ],
+    [
+     69.2,
+     0,
+     null
+    ],
+    [
+     72.5,
+     0,
+     null
+    ],
+    [
+     75.8,
+     0,
+     null
+    ],
+    [
+     79.1,
+     0,
+     null
+    ],
+    [
+     82.4,
+     0,
+     null
+    ],
+    [
+     85.7,
+     0,
+     null
+    ],
+    [
+     89.0,
+     0,
+     null
+    ],
+    [
+     92.2,
+     0,
+     null
+    ],
+    [
+     95.5,
+     0,
+     null
+    ],
+    [
+     98.8,
+     0,
+     null
+    ],
+    [
+     102.1,
+     0,
+     null
+    ],
+    [
+     105.4,
+     0,
+     null
+    ],
+    [
+     108.7,
+     0,
+     null
+    ],
+    [
+     112.0,
+     0,
+     null
+    ],
+    [
+     115.3,
+     0,
+     null
+    ],
+    [
+     118.6,
+     0,
+     null
+    ]
+   ],
+   "t_start_mono": null,
+   "events": [],
+   "warnings": 0,
+   "reconnects": 0,
+   "probe_fails": 0,
+   "log_errors": [
+    "2026-11-29T05:20:25.514653Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:27.515051Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:29.515413Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:31.516235Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:33.516812Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:35.517144Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:37.517659Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:39.518180Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:41.518610Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:43.519098Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:45.519620Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\"",
+    "2026-11-29T05:20:47.520412Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key=\"idle\""
+   ],
+   "upload": {
+    "created": [],
+    "confirmations": [],
+    "deleted": [],
+    "objects": []
+   }
+  }
+ ]
+}
