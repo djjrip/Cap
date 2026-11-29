@@ -1,0 +1,85 @@
+2026-11-29T05:20:48.050282Z  INFO cap_gpui::startup: Cap starting version="0.6.3" pid=38530 executable=/home/runner/work/_temp/apps/diag/bin/cap-gpui
+2026-11-29T05:20:48.065085Z  INFO cap_gpui::linux_portal_id: the portals did not take Cap's app id error=ZBus Error: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files attempt=1
+2026-11-29T05:20:48.697520Z  INFO cap_gpui::hotkeys: global hotkeys registered count=0
+2026-11-29T05:20:48.697652Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=false dock_visible=false show=true policy=-1
+2026-11-29T05:20:48.700197Z  INFO cap_gpui: main window opened
+2026-11-29T05:20:48.759856Z  INFO cap_gpui::main_window: enumerated capture devices cameras=2 microphones=2 displays=1 windows=1
+2026-11-29T05:20:48.766526Z  INFO cap_recording::feeds::microphone: 🎤 Building stream (id 0, label 'pulse') with config: rate=44100, channels=1, format=I32, buffer_size=default
+2026-11-29T05:20:49.016730Z  INFO cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=8294464
+2026-11-29T05:20:49.173682Z  INFO cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=1800064
+2026-11-29T05:20:49.447656Z  INFO cap_recording::feeds::microphone: 🎤 First audio callback - data size: 8808 bytes, frames: 2202, format: I32, rate: 44100
+2026-11-29T05:20:50.709423Z  INFO cap_gpui::main_window: auto-record microphone mic=default
+2026-11-29T05:20:50.714652Z  INFO cap_recording::feeds::microphone: 🎤 Building stream (id 1, label 'default') with config: rate=44100, channels=1, format=I32, buffer_size=default
+2026-11-29T05:20:50.781968Z  INFO cap_recording::feeds::microphone: 🎤 First audio callback - data size: 4768 bytes, frames: 1192, format: I32, rate: 44100
+2026-11-29T05:20:51.714155Z  INFO cap_gpui::app_windows: launch render warmup finished fonts_ms=17.502145 renderer_ms=None
+2026-11-29T05:20:52.214075Z  INFO cap_gpui::main_window: auto window target app=xmessage title=xmessage
+2026-11-29T05:20:52.623235Z  INFO cap_gpui::main_window: auto window target app=xmessage title=xmessage
+2026-11-29T05:20:53.268818Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=true dock_visible=false show=true policy=-1
+2026-11-29T05:20:54.128187Z  INFO cap_gpui::main_window: auto-record start requested
+2026-11-29T05:20:54.132466Z  INFO cap_gpui::target_overlay: overlay start pressed target="Window"
+2026-11-29T05:20:54.502203Z  INFO cap_gpui::recording: starting recording dir=/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap
+2026-11-29T05:20:54.513174Z  INFO studio_recording:segment{index=0}: cap_recording::sources::screen_capture: Screen capture configured crop_bounds=Some(PhysicalBounds { position: PhysicalPosition { x: 501.0, y: 320.0 }, size: PhysicalSize { width: 900.0, height: 500.0 } }) display_physical_size=Some(PhysicalSize { width: 1920.0, height: 1080.0 }) native_output_width=900.0 native_output_height=500.0 output_width=900.0 output_height=500.0
+2026-11-29T05:20:54.513826Z  INFO studio_recording:segment{index=0}:screen-out: cap_recording::output_pipeline::core: Built pipeline for output /tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/content/segments/segment-0/display
+2026-11-29T05:20:54.513947Z  INFO studio_recording:segment{index=0}:mic-out: cap_recording::sources::microphone: Microphone source configured device=default source_rate=44100 source_channels=1 source_format=I32(Packed) target_rate=48000 target_channels=1 target_format=F32(Packed)
+2026-11-29T05:20:54.518978Z  INFO studio_recording:segment{index=0}:mic-out: cap_recording::output_pipeline::core: Built pipeline for output /tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/content/segments/segment-0/audio-input.m4a
+2026-11-29T05:20:54.519317Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=1800064
+2026-11-29T05:20:54.524489Z  INFO studio_recording:segment{index=0}: cap_recording::studio_recording: pipeline playing
+2026-11-29T05:20:54.527800Z  INFO cap_gpui::app_sounds::recording_start_sound::fallback: Recording start cue playing
+2026-11-29T05:20:54.536135Z  INFO cap_recording::sources::microphone: Microphone: creating resampler for source→target source_rate=44100 source_channels=1 source_format=I32 target_rate=48000 target_channels=1 target_format=F32(Packed)
+2026-11-29T05:20:54.620787Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=true dock_visible=false show=true policy=-1
+2026-11-29T05:20:55.173457Z  INFO cap_gpui::app_sounds::recording_start_sound::fallback: Recording start cue finished played_back_after_ms=645
+2026-11-29T05:20:55.173508Z  INFO cap_recording::output_pipeline::start_gate: Recording start gate armed primed_for_ms=676
+2026-11-29T05:20:55.174273Z  INFO cap_gpui::session: recording started dir=/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap
+2026-11-29T05:20:55.187598Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: Start gate admitted first video frame held_frames=40 admitted_after_arm_ms=14.063416
+2026-11-29T05:20:55.191439Z  INFO cap_recording::cursor: Saved cursor image path=/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/content/cursors/cursor_0.png
+2026-11-29T05:20:55.201486Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::ffmpeg: Started segmented video encoder path=/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/content/segments/segment-0/display
+2026-11-29T05:20:55.208630Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Start gate admitted first audio frame held_frames=26 admitted_after_arm_ms=16.130259000000002
+2026-11-29T05:20:55.271328Z  INFO cap_gpui::app_windows: shared wgpu device ready elapsed_ms=96.278829 software=true
+2026-11-29T05:21:14.319028Z  WARN cap_recording::sources::microphone: Microphone data timeout, awaiting delivery before keepalive silence is_wireless=false timeout_ms=100 keepalive_after_ms=1000
+2026-11-29T05:21:14.446910Z  WARN cap_gpui::session::input_watch: recording microphone disconnected; recording continues with silence
+2026-11-29T05:21:15.202219Z  INFO cap_recording::sources::microphone: Microphone data resumed after silence stall_ms=883 reconnect_attempts=0
+2026-11-29T05:21:15.202336Z  WARN studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Audio gap detected, inserting silence gap_ms=960 total_silence_ms=960 insertion_count=1 threshold_ms=70
+2026-11-29T05:21:24.371372Z  WARN cap_recording::sources::microphone: Microphone data timeout, awaiting delivery before keepalive silence is_wireless=false timeout_ms=100 keepalive_after_ms=1000
+2026-11-29T05:21:24.604100Z  INFO cap_recording::feeds::microphone: 🎤 Rebuilding stream (id 2, label 'default') with config: rate=44100, channels=1, format=I32, buffer_size=default
+2026-11-29T05:21:26.311329Z  INFO cap_recording::feeds::microphone: 🎤 First audio callback - data size: 8808 bytes, frames: 2202, format: I32, rate: 44100
+2026-11-29T05:21:26.336131Z  INFO cap_gpui::session::input_watch: recording microphone reconnected
+2026-11-29T05:21:26.402657Z  WARN cap_recording::sources::microphone: Microphone stalled, attempting reconnect attempt=1 backoff_secs=2 stall_secs=2
+2026-11-29T05:21:26.412559Z  INFO cap_recording::feeds::microphone: 🎤 Rebuilding stream (id 3, label 'default') with config: rate=44100, channels=1, format=I32, buffer_size=default
+2026-11-29T05:21:26.534820Z  INFO cap_recording::feeds::microphone: 🎤 First audio callback - data size: 8808 bytes, frames: 2202, format: I32, rate: 44100
+2026-11-29T05:21:26.582769Z  INFO cap_recording::sources::microphone: Microphone reconnect stream ready
+2026-11-29T05:21:26.734575Z  INFO cap_recording::sources::microphone: Microphone data resumed after silence stall_ms=331 reconnect_attempts=1
+2026-11-29T05:21:26.734741Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Long audio gap; filling with silence gap_ms=2076
+2026-11-29T05:21:26.734760Z  WARN studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Audio gap detected, inserting silence gap_ms=2076 total_silence_ms=3036 insertion_count=2 threshold_ms=70
+2026-11-29T05:21:29.525290Z  WARN cap_recording::sources::microphone: Microphone audio stats captured=1112 dropped=0 silence_frames=11 drop_pct="0.0%" is_wireless=false
+2026-11-29T05:21:32.277557Z  WARN cap_recording::sources::microphone: Microphone is delivering exact digital silence while unmuted; another app may be holding the input run_ms=5242
+2026-11-29T05:21:34.528860Z  WARN cap_recording::sources::microphone: Microphone audio stats captured=1213 dropped=0 silence_frames=11 drop_pct="0.0%" is_wireless=false
+2026-11-29T05:21:39.530058Z  WARN cap_recording::sources::microphone: Microphone audio stats captured=1313 dropped=0 silence_frames=11 drop_pct="0.0%" is_wireless=false
+2026-11-29T05:21:44.531550Z  WARN cap_recording::sources::microphone: Microphone audio stats captured=1413 dropped=0 silence_frames=11 drop_pct="0.0%" is_wireless=false
+2026-11-29T05:21:49.532199Z  WARN cap_recording::sources::microphone: Microphone audio stats captured=1513 dropped=0 silence_frames=11 drop_pct="0.0%" is_wireless=false
+2026-11-29T05:21:54.141036Z  INFO cap_gpui::main_window: auto-record main window while recording visible=false minimized=false
+2026-11-29T05:21:54.141084Z  INFO cap_gpui::main_window: auto-record stop requested
+2026-11-29T05:21:54.142767Z  INFO cap_recording::studio_recording: pipeline shutting down
+2026-11-29T05:21:54.142832Z  INFO studio_recording:segment{index=0}:screen-out:{task="capture-video"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:21:54.142871Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video cancelled, draining remaining frames from channel
+2026-11-29T05:21:54.142911Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Audio gap tracking summary at finish silence_insertions=2 total_silence_ms=3036 overlap_events=1 overlap_dropped_frames=0 total_overlap_trimmed_ms=22 startup_overlap_trimmed_ms=0
+2026-11-29T05:21:54.142931Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:21:54.150999Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::sources::screen_capture::linux: Linux X11 capture stopped sent=3577 dropped=0 elapsed_ms=59631
+2026-11-29T05:21:54.153495Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::output_pipeline::core: Task finished
+2026-11-29T05:21:54.156105Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video finished after cancellation, total 3537 frames
+2026-11-29T05:21:54.156136Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:21:54.167692Z  INFO cap_recording::studio_recording: Studio capture pipelines stopped elapsed_ms=24.904030000000002
+2026-11-29T05:21:54.167735Z  INFO cap_recording::cursor: cursor recorder done
+2026-11-29T05:21:54.168090Z  INFO cap_recording::studio_recording: pipeline shutdown
+2026-11-29T05:21:54.170594Z  INFO cap_gpui::recording: Studio capture shutdown acknowledged; finalization starting
+2026-11-29T05:21:54.170701Z  INFO cap_gpui::session: Studio capture stopped; editor preparation can begin path=/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap
+2026-11-29T05:21:54.186061Z  INFO cap_recording::recording_finalization: Found 1 fragmented segments in "/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap" with estimated duration 0ns
+2026-11-29T05:21:54.206315Z  INFO cap_recording::recording_finalization: Found 1 fragmented segments in "/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/.recovery-7c9d1543-b200-4137-9646-8e1fd290d55e/staged" with estimated duration 0ns
+2026-11-29T05:21:54.250112Z  INFO cap_recording::recording_finalization: Concatenating 22 M4S display segments with init to "/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/.recovery-7c9d1543-b200-4137-9646-8e1fd290d55e/staged/content/segments/segment-0/display.mp4"
+2026-11-29T05:21:54.274779Z  INFO cap_recording::recording_finalization: Validating finalized display video: "/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/.recovery-7c9d1543-b200-4137-9646-8e1fd290d55e/staged/content/segments/segment-0/display.mp4"
+2026-11-29T05:21:54.345619Z  INFO cap_recording::recording_finalization: Created project configuration with timeline for finalized recording
+2026-11-29T05:21:54.345649Z  INFO cap_recording::recording_finalization: Successfully finalized fragmented recording at "/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/.recovery-7c9d1543-b200-4137-9646-8e1fd290d55e/staged"
+2026-11-29T05:21:54.363293Z  INFO cap_gpui::recording: bridged camera blur into the project config mode="off"
+2026-11-29T05:21:54.365418Z  INFO cap_gpui::recording: Studio stop remux complete elapsed_ms=194.804777
+2026-11-29T05:21:54.373932Z  INFO cap_recording::recovery::retirement: Retired original media after final preparing reader closed path=/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/.recovery-7c9d1543-b200-4137-9646-8e1fd290d55e
+2026-11-29T05:21:54.384641Z  INFO cap_gpui::recording: wrote recording thumbnail path=/tmp/rc064-qopvzvom/unplug-studio-60-diag-0/recordings/xmessage (Window) 2026-11-29 05.20 AM.cap/screenshots/display.jpg
+2026-11-29T05:21:54.384672Z  INFO cap_gpui::recording: Studio stop thumbnail complete elapsed_ms=18.637674
