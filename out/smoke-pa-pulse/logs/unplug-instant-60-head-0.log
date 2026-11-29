@@ -1,0 +1,47 @@
+2026-11-29T05:26:26.323841Z  INFO cap_gpui::startup: Cap starting version="0.6.3" pid=27060 executable=/home/runner/work/_temp/apps/head/bin/cap-gpui
+2026-11-29T05:26:26.327366Z  INFO cap_gpui::linux_portal_id: the portals did not take Cap's app id error=ZBus Error: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files attempt=1
+2026-11-29T05:26:26.616261Z  INFO cap_gpui::hotkeys: global hotkeys registered count=0
+2026-11-29T05:26:26.616371Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=false dock_visible=false show=true policy=-1
+2026-11-29T05:26:26.616978Z  INFO cap_gpui: main window opened
+2026-11-29T05:26:26.644693Z  INFO cap_gpui::main_window: enumerated capture devices cameras=0 microphones=2 displays=1 windows=1
+2026-11-29T05:26:26.645974Z  INFO cap_recording::feeds::microphone: 🎤 Building stream (id 0, label 'pulse') with config: rate=44100, channels=1, format=I32, buffer_size=default
+2026-11-29T05:26:26.896472Z  INFO cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=8294464
+2026-11-29T05:26:26.956848Z  INFO cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=1800064
+2026-11-29T05:26:28.030098Z  INFO cap_recording::feeds::microphone: 🎤 First audio callback - data size: 4448 bytes, frames: 1112, format: I32, rate: 44100
+2026-11-29T05:26:28.618717Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:29.622028Z  INFO cap_gpui::app_windows: launch render warmup finished fonts_ms=6.332846 renderer_ms=None
+2026-11-29T05:26:30.618864Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:32.619013Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:34.619186Z  INFO cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY key="startInstantRecording" selected=Some(Instant)
+2026-11-29T05:26:34.619230Z  INFO cap_gpui::hotkeys: global hotkey action=StartInstantRecording
+2026-11-29T05:26:36.619500Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:38.619685Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:40.619873Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:42.620096Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:44.620252Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:46.620408Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:48.620578Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:50.620761Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:52.621021Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:54.621210Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:56.621374Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:26:58.621606Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:00.621795Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:02.621990Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:04.622177Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:06.622378Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:08.622629Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:10.622804Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:12.623007Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:14.625872Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:16.626048Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:18.626272Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:20.626513Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:22.626788Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:24.627001Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:26.627194Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:28.627384Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:30.627569Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:32.627762Z ERROR cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY: unknown action key="idle"
+2026-11-29T05:27:34.627984Z  INFO cap_gpui::hotkeys: CAP_GPUI_AUTO_HOTKEY key="stopRecording" selected=Some(Instant)
+2026-11-29T05:27:34.628038Z  INFO cap_gpui::hotkeys: global hotkey action=StopRecording
