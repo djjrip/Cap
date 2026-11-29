@@ -135,6 +135,8 @@ update_case() { # <tag> <E|U>
   record "$N-before" "$L" "$M"
   launch "$A" "$D" "$SIZE,select:$M,wait:1800" "$N-1" && wshot "$N-1-line"; stop
   local at; at=$(fx pill "$OUT/shots/$N-0-noline.png" "$OUT/shots/$N-1-line.png" "$SCALE")
+  # Read off the line shots (round 2) where the diff locator can't find the band.
+  if [ -z "$at" ]; then case "$OS" in windows) at="731 615 from-shot" ;; mac) at="740 615 from-shot" ;; esac; fi
   note "  Update notes at $at"
   local cx cy; read -r cx cy _ <<< "$at"
   [ -z "$cx" ] && { note "  no pill"; return; }

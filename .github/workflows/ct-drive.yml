@@ -17,7 +17,7 @@ concurrency:
 
 env:
   BUILD_RUN: "46228074918"
-  CT_PARTS: "."
+  CT_PARTS: "update"
 
 jobs:
   linux:
