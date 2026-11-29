@@ -137,6 +137,12 @@ def take(side, kind, mode, secs, idx, shots_every=None, cpu=False):
     rs = {"micName": MIC} if MIC else {}
     if os.environ.get("MW_SYSAUDIO") == "1":
         rs["systemAudio"] = True
+    if HOTKEY:
+        # A display start on Linux asks for a temporary shortcut first; the
+        # stored target is the xmessage window, as auto-record records.
+        xid = subprocess.run(["xdotool", "search", "--name", "^xmessage$"], capture_output=True, text=True).stdout.split()
+        if xid:
+            rs["target"] = {"variant": "window", "id": xid[0]}
     server = D.Mock(tag) if mode == "instant" else None
     sb = D.Sandbox(tag, server=server.url if server else None, store={"recording_settings": rs})
     if HOTKEY:
