@@ -221,6 +221,12 @@ def take(side, kind, mode, secs, idx, shots_every=None, cpu=False):
         entry["mic_tracks"] = {}
         for label, path in D.mic_sources(projects[0]):
             entry["mic_tracks"][label] = {"tone": tone(path), "rms_db": D.rms_per_second(path)}
+        if os.environ.get("MW_SYSAUDIO") == "1":
+            entry["all_audio"] = {}
+            content = projects[0] / "content"
+            for f in sorted(content.rglob("*")):
+                if f.is_file() and f.suffix in (".m4a", ".ogg", ".mp4") and not f.name.startswith("init"):
+                    entry["all_audio"][str(f.relative_to(projects[0]))] = tone(f)
     # keep only shots near a warning (and 2 baseline ones) to save space
     if entry.get("shots"):
         keep_all = entry["warnings"] > 0 or kind == "unplug"

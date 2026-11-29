@@ -57,7 +57,8 @@ def main():
     # ignore the first/last 50 ms (stream edges)
     edge = 0.05
     secs = len(x) / FS
-    out["dropouts"] = [d for d in drops if d[0] > edge and d[0] < secs - edge]
+    out["dropouts"] = [d for d in drops if 0.5 < d[0] < secs - 0.5]
+    out["edge_dropouts"] = [d for d in drops if not (0.5 < d[0] < secs - 0.5)]
     # phase per 5 ms block, only where the tone is present
     B = int(0.005 * FS)
     nb = len(x) // B
@@ -77,7 +78,8 @@ def main():
                 if abs(d) > 0.35:
                     jumps.append([round(b * B / FS, 3), round(float(d), 3)])
         prev = b
-    out["phase_jumps"] = [j for j in jumps if j[0] > edge and j[0] < secs - edge]
+    out["phase_jumps"] = [j for j in jumps if 0.5 < j[0] < secs - 0.5]
+    out["edge_jumps"] = [j for j in jumps if not (0.5 < j[0] < secs - 0.5)]
     out["drift_rad_per_block_median"] = round(float(np.median(drift)), 5) if drift else None
     out["tone_present_fraction"] = round(float(good.mean()), 4)
     print(json.dumps(out))
