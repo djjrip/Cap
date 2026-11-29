@@ -105,6 +105,25 @@ def log_events(proc, t_launch):
     return keep
 
 
+HOTKEY = os.environ.get("MW_HOTKEY") == "1"
+WARN = "recording microphone disconnected"
+RECON = "recording microphone reconnected"
+
+
+def count(proc, needle):
+    return D.text(proc).count(needle)
+
+
+def wait_count(proc, needle, base, timeout, t0):
+    """Seconds from t0 until `needle` appears more often than `base` times."""
+    deadline = time.monotonic() + max(0, timeout)
+    while time.monotonic() < deadline:
+        if count(proc, needle) > base:
+            return round(time.monotonic() - t0, 2)
+        time.sleep(0.1)
+    return None
+
+
 def tone(path):
     r = subprocess.run([sys.executable, str(HERE / "tone_check.py"), str(path)], capture_output=True, text=True, timeout=600)
     try:
@@ -116,9 +135,18 @@ def tone(path):
 def take(side, kind, mode, secs, idx, shots_every=None, cpu=False):
     tag = f"{kind}-{mode}-{secs}-{side}-{idx}"
     rs = {"micName": MIC} if MIC else {}
+    if os.environ.get("MW_SYSAUDIO") == "1":
+        rs["systemAudio"] = True
     server = D.Mock(tag) if mode == "instant" else None
     sb = D.Sandbox(tag, server=server.url if server else None, store={"recording_settings": rs})
-    env = {"CAP_GPUI_AUTO_OVERLAY": "window", "CAP_GPUI_AUTO_WINDOW": "xmessage", "CAP_GPUI_AUTO_RECORD": f"{mode}:{secs}"}
+    if HOTKEY:
+        # Auto-record switches to the "default" input; a hotkey start records
+        # the main window's restored selection (micName) instead.
+        start = "startStudioRecording" if mode == "studio" else "startInstantRecording"
+        acts = ["idle"] * 3 + [start] + ["idle"] * (secs // 2 - 1) + ["stopRecording"]
+        env = {"CAP_GPUI_AUTO_HOTKEY": ",".join(acts)}
+    else:
+        env = {"CAP_GPUI_AUTO_OVERLAY": "window", "CAP_GPUI_AUTO_WINDOW": "xmessage", "CAP_GPUI_AUTO_RECORD": f"{mode}:{secs}"}
     if kind == "camera":
         env["CAP_GPUI_AUTO_CAMERA"] = "1"
     if not MIC:
@@ -135,18 +163,23 @@ def take(side, kind, mode, secs, idx, shots_every=None, cpu=False):
     if sampler:
         sampler.__enter__()
     try:
-        t_start = D.wait_log(proc, "auto-record start requested", 120)
+        t_start = D.wait_log(proc, "recording started", 120)
         entry["started"] = t_start is not None
         if t_start and kind in ("unplug", "camera"):
             time.sleep(max(0, t_start + 20 - time.monotonic()))
+            base_w = count(proc, WARN)
+            base_r = count(proc, RECON)
             t_un = time.monotonic()
             entry["unplug"] = D.shell(os.environ.get("MW_UNPLUG" if kind == "unplug" else "MW_CAM_UNPLUG"))
             entry["t_unplug"] = round(t_un - t_start, 2)
+            entry["unplug_to_warn_s"] = wait_count(proc, WARN, base_w, t_start + 30 - time.monotonic(), t_un)
             time.sleep(max(0, t_start + 30 - time.monotonic()))
             t_re = time.monotonic()
             entry["replug"] = D.shell(os.environ.get("MW_REPLUG" if kind == "unplug" else "MW_CAM_REPLUG"))
             entry["t_replug"] = round(t_re - t_start, 2)
-        t_stop = D.wait_log(proc, "auto-record stop requested", secs + 120) if t_start else None
+            entry["replug_to_clear_s"] = wait_count(proc, RECON, base_r, 15, t_re)
+        stop_mark = "stopRecording" if HOTKEY else "auto-record stop requested"
+        t_stop = D.wait_log(proc, stop_mark, secs + 120) if t_start else None
         entry["stop_seen"] = t_stop is not None
         if sampler:
             sampler.__exit__(None, None, None)
@@ -180,8 +213,6 @@ def take(side, kind, mode, secs, idx, shots_every=None, cpu=False):
     if stim:
         D.kill(stim)
         subprocess.run("pkill -f micwarnstim || true", shell=True)
-    if kind == "camera":
-        D.shell(os.environ.get("MW_CAM_REPLUG"))
     if server:
         entry["upload"] = server.finish()
     projects = sb.projects()

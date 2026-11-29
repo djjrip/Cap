@@ -52,11 +52,21 @@ case $cmd in
     tac "$state" | while read -r id; do pactl unload-module "$id"; done
     echo "unloaded capmic $(tr '\n' ' ' < "$state")"
     pactl list short sources ;;
+  speakers)
+    # a desktop with no microphone: the default source is the speakers' monitor
+    tac "$state" | while read -r id; do pactl unload-module "$id"; done
+    pactl set-default-source cap_output.monitor
+    echo "default source: $(pactl get-default-source)" ;;
+  stim-speakers)
+    nohup ffmpeg -nostdin -loglevel error -re -f lavfi -i "sine=f=440:d=${2:-95}" -f pulse -device cap_output micwarnstim > /tmp/micwarn-stim.log 2>&1 &
+    echo started ;;
   stim)
     nohup ffmpeg -nostdin -loglevel error -re -f lavfi -i "sine=f=440:d=${2:-95}" -f pulse -device capmic micwarnstim > /tmp/micwarn-stim.log 2>&1 &
     echo started ;;
   loop-setup)
-    if sudo modprobe snd-aloop 2>/dev/null || { sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" >/dev/null 2>&1 && sudo modprobe snd-aloop; }; then
+    uname -r
+    apt-cache policy "linux-modules-extra-$(uname -r)" | head -4 || true
+    if sudo modprobe snd-aloop || { sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" 2>&1 | tail -3; sudo modprobe snd-aloop; } || sudo modprobe snd-dummy; then
       sleep 1; arecord -l | grep -i loopback && echo "LOOP=1" >> "$GITHUB_ENV" || true
     else
       echo "no snd-aloop"

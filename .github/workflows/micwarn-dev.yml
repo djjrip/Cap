@@ -64,6 +64,10 @@ jobs:
           DISPLAY=:78 xmessage -geometry 900x500+500+300 "A window to record" >/dev/null 2>&1 &
           echo "DISPLAY=:78" >> "$GITHUB_ENV"
           echo "XDG_SESSION_TYPE=x11" >> "$GITHUB_ENV"
+      - name: Extra env
+        run: |
+          for kv in ${{ matrix.extra || '' }}; do echo "$kv" >> "$GITHUB_ENV"; done
+          uname -r
       - name: Sound server
         run: bash micwarn/audio.sh setup ${{ matrix.server }}
       - name: Devices
@@ -81,6 +85,9 @@ jobs:
           if [ "${{ matrix.kind }}" = hw ]; then
             bash micwarn/audio.sh loop-setup
             echo "MW_STIM=bash $w/audio.sh loop-stim" >> "$GITHUB_ENV"
+          elif [ "${MW_RIG:-}" = speakers ]; then
+            bash micwarn/audio.sh speakers
+            echo "MW_STIM=bash $w/audio.sh stim-speakers" >> "$GITHUB_ENV"
           else
             echo "MW_STIM=bash $w/audio.sh stim" >> "$GITHUB_ENV"
           fi
