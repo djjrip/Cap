@@ -669,22 +669,6 @@ impl std::fmt::Display for StudioStillSaving {
 #[cfg(windows)]
 impl std::error::Error for StudioStillSaving {}
 
-/// Stop handed the app back because the recording stopped making progress
-/// while saving, so it is not expected to finish.
-#[cfg(windows)]
-#[derive(Debug)]
-pub(crate) struct StudioSaveStalled;
-
-#[cfg(windows)]
-impl std::fmt::Display for StudioSaveStalled {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("The recording stopped making progress while saving")
-    }
-}
-
-#[cfg(windows)]
-impl std::error::Error for StudioSaveStalled {}
-
 #[cfg(windows)]
 async fn wait_for_studio_finish(
     outcome: studio_recording::StudioStopOutcome,
@@ -753,13 +737,11 @@ async fn finish_late_studio_stop(
     });
     let saved = tokio::select! {
         biased;
-        saved = tokio::time::timeout(STUDIO_FINISH_WAIT, &mut save) => {
-            saved.map_err(|_| anyhow::Error::new(StudioStillSaving))
-        }
-        () = tracks.stalled() => Err(anyhow::Error::new(StudioSaveStalled)),
+        saved = tokio::time::timeout(STUDIO_FINISH_WAIT, &mut save) => saved.ok(),
+        () = tracks.stalled() => None,
     };
     match saved {
-        Ok(joined) => joined.unwrap_or_else(|error| {
+        Some(joined) => joined.unwrap_or_else(|error| {
             (
                 true,
                 Err(anyhow!(
@@ -767,7 +749,7 @@ async fn finish_late_studio_stop(
                 )),
             )
         }),
-        Err(handed_back) => {
+        None => {
             tracing::warn!(path = %path.display(), "Studio recording is still saving; finishing it in the background");
             drop(tokio::spawn(async move {
                 match save.await {
@@ -784,7 +766,7 @@ async fn finish_late_studio_stop(
                 }
                 refresh_library_after_background_save().await;
             }));
-            (true, Err(handed_back))
+            (true, Err(anyhow::Error::new(StudioStillSaving)))
         }
     }
 }
