@@ -1,0 +1,569 @@
+2026-11-29T05:30:52.580476Z  INFO cap_gpui::linux_portal_id: the portals did not take Cap's app id error=ZBus Error: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files attempt=1
+2026-11-29T05:30:53.147946Z  INFO cap_gpui::hotkeys: global hotkeys registered count=0
+2026-11-29T05:30:53.148036Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=false dock_visible=false show=true policy=-1
+2026-11-29T05:30:53.149589Z  INFO cap_gpui: main window opened
+2026-11-29T05:30:53.226320Z  INFO cap_gpui::main_window: enumerated capture devices cameras=1 microphones=3 displays=1 windows=1
+2026-11-29T05:30:53.227162Z  INFO cap_gpui::main_window: auto-selecting camera camera=Cap Test Camera A
+2026-11-29T05:30:53.267910Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=1 total=1 frame_num=8
+2026-11-29T05:30:53.291548Z  INFO cap_recording::feeds::microphone: 🎤 Building stream (id 0, label 'pulse') with config: rate=44100, channels=1, format=I32, buffer_size=default
+2026-11-29T05:30:53.497653Z  INFO cap_recording::feeds::microphone: 🎤 First audio callback - data size: 4408 bytes, frames: 1102, format: I32, rate: 44100
+2026-11-29T05:30:54.095694Z  INFO cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=8294464
+2026-11-29T05:30:54.272938Z  INFO cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=1800064
+2026-11-29T05:30:55.212275Z  INFO cap_gpui::main_window: auto-record microphone mic=default
+2026-11-29T05:30:55.223949Z  INFO cap_recording::feeds::microphone: 🎤 Building stream (id 1, label 'default') with config: rate=44100, channels=1, format=I32, buffer_size=default
+2026-11-29T05:30:55.309018Z  INFO cap_recording::feeds::microphone: 🎤 First audio callback - data size: 7412 bytes, frames: 1853, format: I32, rate: 44100
+2026-11-29T05:30:56.164747Z  INFO cap_gpui::app_windows: launch render warmup finished fonts_ms=16.285457 renderer_ms=None
+2026-11-29T05:30:56.724758Z  INFO cap_gpui::main_window: auto window target app=xmessage title=xmessage
+2026-11-29T05:30:57.267290Z  INFO cap_gpui::main_window: auto window target app=xmessage title=xmessage
+2026-11-29T05:30:58.266908Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=358 total=359 frame_num=2788
+2026-11-29T05:30:58.401367Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=true dock_visible=false show=true policy=-1
+2026-11-29T05:30:58.719842Z  INFO cap_gpui::camera_window: camera preview cadence fps="85.1" painted_fps="30.7"
+2026-11-29T05:30:58.948096Z  INFO cap_gpui::main_window: auto-record start requested
+2026-11-29T05:30:58.953192Z  INFO cap_gpui::target_overlay: overlay start pressed target="Window"
+2026-11-29T05:30:59.514663Z  INFO cap_gpui::recording: starting recording dir=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap
+2026-11-29T05:30:59.528188Z  INFO studio_recording:segment{index=0}: cap_recording::sources::screen_capture: Screen capture configured crop_bounds=Some(PhysicalBounds { position: PhysicalPosition { x: 501.0, y: 320.0 }, size: PhysicalSize { width: 900.0, height: 500.0 } }) display_physical_size=Some(PhysicalSize { width: 1920.0, height: 1080.0 }) native_output_width=900.0 native_output_height=500.0 output_width=900.0 output_height=500.0
+2026-11-29T05:30:59.528857Z  INFO studio_recording:segment{index=0}:screen-out: cap_recording::output_pipeline::core: Built pipeline for output /tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/content/segments/segment-0/display
+2026-11-29T05:30:59.529144Z  INFO studio_recording:segment{index=0}:camera-out: cap_recording::output_pipeline::core: Built pipeline for output /tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/content/segments/segment-0/camera
+2026-11-29T05:30:59.529332Z  INFO studio_recording:segment{index=0}:mic-out: cap_recording::sources::microphone: Microphone source configured device=default source_rate=44100 source_channels=1 source_format=I32(Packed) target_rate=48000 target_channels=1 target_format=F32(Packed)
+2026-11-29T05:30:59.531917Z  INFO studio_recording:segment{index=0}:mic-out: cap_recording::output_pipeline::core: Built pipeline for output /tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/content/segments/segment-0/audio-input.m4a
+2026-11-29T05:30:59.532016Z  INFO cap_recording::sources::microphone: Microphone: creating resampler for source→target source_rate=44100 source_channels=1 source_format=I32 target_rate=48000 target_channels=1 target_format=F32(Packed)
+2026-11-29T05:30:59.532528Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::sources::screen_capture::linux: X11 capture using MIT-SHM bytes=1800064
+2026-11-29T05:30:59.542013Z  INFO studio_recording:segment{index=0}: cap_recording::studio_recording: pipeline playing
+2026-11-29T05:30:59.567748Z  INFO cap_gpui::app_sounds::recording_start_sound::fallback: Recording start cue playing
+2026-11-29T05:30:59.653146Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=true dock_visible=false show=true policy=-1
+2026-11-29T05:31:00.187205Z  INFO cap_gpui::app_sounds::recording_start_sound::fallback: Recording start cue finished played_back_after_ms=619
+2026-11-29T05:31:00.187264Z  INFO cap_recording::output_pipeline::start_gate: Recording start gate armed primed_for_ms=676
+2026-11-29T05:31:00.188630Z  INFO studio_recording:segment{index=0}:camera-out:{task="mux-video"}: cap_recording::output_pipeline::core: Start gate admitted first video frame held_frames=401 admitted_after_arm_ms=0.229081
+2026-11-29T05:31:00.199537Z  INFO cap_gpui::session: recording started dir=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap
+2026-11-29T05:31:00.204789Z  INFO cap_recording::cursor: Saved cursor image path=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/content/cursors/cursor_0.png
+2026-11-29T05:31:00.214621Z  INFO studio_recording:segment{index=0}:camera-out:{task="mux-video"}: cap_recording::output_pipeline::ffmpeg: Started segmented video encoder path=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/content/segments/segment-0/camera
+2026-11-29T05:31:00.214745Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: Start gate admitted first video frame held_frames=20 admitted_after_arm_ms=17.811661
+2026-11-29T05:31:00.239955Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::ffmpeg: Started segmented video encoder path=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/content/segments/segment-0/display
+2026-11-29T05:31:00.240388Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Start gate admitted first audio frame held_frames=16 admitted_after_arm_ms=31.676834
+2026-11-29T05:31:00.353033Z  INFO cap_gpui::app_windows: shared wgpu device ready elapsed_ms=153.18953 software=true
+2026-11-29T05:31:02.325981Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4560 to actor (mailbox full?)
+2026-11-29T05:31:02.377387Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4590 to actor (mailbox full?)
+2026-11-29T05:31:02.431282Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4620 to actor (mailbox full?)
+2026-11-29T05:31:02.484986Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4650 to actor (mailbox full?)
+2026-11-29T05:31:02.551500Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4680 to actor (mailbox full?)
+2026-11-29T05:31:02.778097Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4800 to actor (mailbox full?)
+2026-11-29T05:31:02.829374Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4830 to actor (mailbox full?)
+2026-11-29T05:31:02.880397Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4860 to actor (mailbox full?)
+2026-11-29T05:31:02.932946Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4890 to actor (mailbox full?)
+2026-11-29T05:31:02.978836Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4920 to actor (mailbox full?)
+2026-11-29T05:31:03.053486Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 4950 to actor (mailbox full?)
+2026-11-29T05:31:03.290110Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5070 to actor (mailbox full?)
+2026-11-29T05:31:03.350793Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5100 to actor (mailbox full?)
+2026-11-29T05:31:03.406538Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5130 to actor (mailbox full?)
+2026-11-29T05:31:03.468525Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5160 to actor (mailbox full?)
+2026-11-29T05:31:03.530697Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=337 total=696 frame_num=4612
+2026-11-29T05:31:03.657902Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5250 to actor (mailbox full?)
+2026-11-29T05:31:03.715377Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5280 to actor (mailbox full?)
+2026-11-29T05:31:03.768696Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5310 to actor (mailbox full?)
+2026-11-29T05:31:03.825873Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5340 to actor (mailbox full?)
+2026-11-29T05:31:03.900448Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5370 to actor (mailbox full?)
+2026-11-29T05:31:03.974440Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5400 to actor (mailbox full?)
+2026-11-29T05:31:04.057934Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5430 to actor (mailbox full?)
+2026-11-29T05:31:04.068548Z  INFO cap_gpui::camera_window: camera preview cadence fps="56.6" painted_fps="23.4"
+2026-11-29T05:31:04.268964Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5520 to actor (mailbox full?)
+2026-11-29T05:31:04.322093Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5550 to actor (mailbox full?)
+2026-11-29T05:31:04.390627Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5580 to actor (mailbox full?)
+2026-11-29T05:31:04.456155Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5610 to actor (mailbox full?)
+2026-11-29T05:31:04.518769Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5640 to actor (mailbox full?)
+2026-11-29T05:31:04.772451Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5760 to actor (mailbox full?)
+2026-11-29T05:31:04.823496Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5790 to actor (mailbox full?)
+2026-11-29T05:31:04.881439Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5820 to actor (mailbox full?)
+2026-11-29T05:31:04.931651Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5850 to actor (mailbox full?)
+2026-11-29T05:31:04.988822Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5880 to actor (mailbox full?)
+2026-11-29T05:31:05.161372Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 5970 to actor (mailbox full?)
+2026-11-29T05:31:05.218844Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6000 to actor (mailbox full?)
+2026-11-29T05:31:05.274789Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6030 to actor (mailbox full?)
+2026-11-29T05:31:05.321039Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6060 to actor (mailbox full?)
+2026-11-29T05:31:05.367044Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6090 to actor (mailbox full?)
+2026-11-29T05:31:05.417287Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6120 to actor (mailbox full?)
+2026-11-29T05:31:05.472781Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6150 to actor (mailbox full?)
+2026-11-29T05:31:05.537333Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6180 to actor (mailbox full?)
+2026-11-29T05:31:05.600950Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6210 to actor (mailbox full?)
+2026-11-29T05:31:05.774094Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6300 to actor (mailbox full?)
+2026-11-29T05:31:05.825612Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6330 to actor (mailbox full?)
+2026-11-29T05:31:05.880664Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6360 to actor (mailbox full?)
+2026-11-29T05:31:05.934049Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6390 to actor (mailbox full?)
+2026-11-29T05:31:06.000777Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6420 to actor (mailbox full?)
+2026-11-29T05:31:06.195290Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6510 to actor (mailbox full?)
+2026-11-29T05:31:06.260373Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6540 to actor (mailbox full?)
+2026-11-29T05:31:06.313697Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6570 to actor (mailbox full?)
+2026-11-29T05:31:06.373068Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6600 to actor (mailbox full?)
+2026-11-29T05:31:06.428192Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6630 to actor (mailbox full?)
+2026-11-29T05:31:06.489733Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6660 to actor (mailbox full?)
+2026-11-29T05:31:06.674556Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6750 to actor (mailbox full?)
+2026-11-29T05:31:06.735172Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6780 to actor (mailbox full?)
+2026-11-29T05:31:06.790290Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6810 to actor (mailbox full?)
+2026-11-29T05:31:06.845825Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6840 to actor (mailbox full?)
+2026-11-29T05:31:06.901014Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6870 to actor (mailbox full?)
+2026-11-29T05:31:06.964477Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6900 to actor (mailbox full?)
+2026-11-29T05:31:07.025395Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 6930 to actor (mailbox full?)
+2026-11-29T05:31:07.208993Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7020 to actor (mailbox full?)
+2026-11-29T05:31:07.269220Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7050 to actor (mailbox full?)
+2026-11-29T05:31:07.336477Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7080 to actor (mailbox full?)
+2026-11-29T05:31:07.392405Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7110 to actor (mailbox full?)
+2026-11-29T05:31:07.456051Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7140 to actor (mailbox full?)
+2026-11-29T05:31:07.661743Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7230 to actor (mailbox full?)
+2026-11-29T05:31:07.720919Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7260 to actor (mailbox full?)
+2026-11-29T05:31:07.770572Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7290 to actor (mailbox full?)
+2026-11-29T05:31:07.825669Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7320 to actor (mailbox full?)
+2026-11-29T05:31:07.881349Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7350 to actor (mailbox full?)
+2026-11-29T05:31:07.931074Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7380 to actor (mailbox full?)
+2026-11-29T05:31:07.982921Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7410 to actor (mailbox full?)
+2026-11-29T05:31:08.043131Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7440 to actor (mailbox full?)
+2026-11-29T05:31:08.234519Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7530 to actor (mailbox full?)
+2026-11-29T05:31:08.288784Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7560 to actor (mailbox full?)
+2026-11-29T05:31:08.343201Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7590 to actor (mailbox full?)
+2026-11-29T05:31:08.394499Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7620 to actor (mailbox full?)
+2026-11-29T05:31:08.447404Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7650 to actor (mailbox full?)
+2026-11-29T05:31:08.615692Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7740 to actor (mailbox full?)
+2026-11-29T05:31:08.666372Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7770 to actor (mailbox full?)
+2026-11-29T05:31:08.718356Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7800 to actor (mailbox full?)
+2026-11-29T05:31:08.774896Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7830 to actor (mailbox full?)
+2026-11-29T05:31:08.832165Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7860 to actor (mailbox full?)
+2026-11-29T05:31:08.882059Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7890 to actor (mailbox full?)
+2026-11-29T05:31:08.941481Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7920 to actor (mailbox full?)
+2026-11-29T05:31:08.998880Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 7950 to actor (mailbox full?)
+2026-11-29T05:31:09.035695Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=659 total=1355 frame_num=5319
+2026-11-29T05:31:09.160582Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8040 to actor (mailbox full?)
+2026-11-29T05:31:09.213406Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8070 to actor (mailbox full?)
+2026-11-29T05:31:09.264804Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8100 to actor (mailbox full?)
+2026-11-29T05:31:09.311412Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8130 to actor (mailbox full?)
+2026-11-29T05:31:09.372813Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8160 to actor (mailbox full?)
+2026-11-29T05:31:09.424414Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8190 to actor (mailbox full?)
+2026-11-29T05:31:09.479624Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8220 to actor (mailbox full?)
+2026-11-29T05:31:09.536774Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8250 to actor (mailbox full?)
+2026-11-29T05:31:09.589636Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8280 to actor (mailbox full?)
+2026-11-29T05:31:09.608022Z  INFO cap_gpui::camera_window: camera preview cadence fps="2.7" painted_fps="2.3"
+2026-11-29T05:31:09.771584Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8370 to actor (mailbox full?)
+2026-11-29T05:31:09.818737Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8400 to actor (mailbox full?)
+2026-11-29T05:31:09.881626Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8430 to actor (mailbox full?)
+2026-11-29T05:31:09.954669Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8460 to actor (mailbox full?)
+2026-11-29T05:31:10.168644Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8550 to actor (mailbox full?)
+2026-11-29T05:31:10.233597Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8580 to actor (mailbox full?)
+2026-11-29T05:31:10.307946Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8610 to actor (mailbox full?)
+2026-11-29T05:31:10.376466Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8640 to actor (mailbox full?)
+2026-11-29T05:31:10.455974Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8670 to actor (mailbox full?)
+2026-11-29T05:31:10.539900Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8700 to actor (mailbox full?)
+2026-11-29T05:31:10.742850Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8790 to actor (mailbox full?)
+2026-11-29T05:31:10.807590Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8820 to actor (mailbox full?)
+2026-11-29T05:31:10.868676Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8850 to actor (mailbox full?)
+2026-11-29T05:31:10.921171Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8880 to actor (mailbox full?)
+2026-11-29T05:31:10.983644Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 8910 to actor (mailbox full?)
+2026-11-29T05:31:11.172002Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9000 to actor (mailbox full?)
+2026-11-29T05:31:11.219687Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9030 to actor (mailbox full?)
+2026-11-29T05:31:11.269876Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9060 to actor (mailbox full?)
+2026-11-29T05:31:11.316404Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9090 to actor (mailbox full?)
+2026-11-29T05:31:11.363127Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9120 to actor (mailbox full?)
+2026-11-29T05:31:11.408371Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9150 to actor (mailbox full?)
+2026-11-29T05:31:11.459516Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9180 to actor (mailbox full?)
+2026-11-29T05:31:11.609010Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9270 to actor (mailbox full?)
+2026-11-29T05:31:11.654721Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9300 to actor (mailbox full?)
+2026-11-29T05:31:11.697099Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9330 to actor (mailbox full?)
+2026-11-29T05:31:11.742003Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9360 to actor (mailbox full?)
+2026-11-29T05:31:11.790018Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9390 to actor (mailbox full?)
+2026-11-29T05:31:11.941538Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9480 to actor (mailbox full?)
+2026-11-29T05:31:11.990542Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9510 to actor (mailbox full?)
+2026-11-29T05:31:12.031724Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9540 to actor (mailbox full?)
+2026-11-29T05:31:12.081483Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9570 to actor (mailbox full?)
+2026-11-29T05:31:12.129140Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9600 to actor (mailbox full?)
+2026-11-29T05:31:12.174002Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9630 to actor (mailbox full?)
+2026-11-29T05:31:12.216248Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9660 to actor (mailbox full?)
+2026-11-29T05:31:12.265577Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9690 to actor (mailbox full?)
+2026-11-29T05:31:12.318700Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9720 to actor (mailbox full?)
+2026-11-29T05:31:12.471824Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9810 to actor (mailbox full?)
+2026-11-29T05:31:12.518968Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9840 to actor (mailbox full?)
+2026-11-29T05:31:12.563665Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9870 to actor (mailbox full?)
+2026-11-29T05:31:12.610121Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9900 to actor (mailbox full?)
+2026-11-29T05:31:12.660139Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 9930 to actor (mailbox full?)
+2026-11-29T05:31:12.811293Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10020 to actor (mailbox full?)
+2026-11-29T05:31:12.856034Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10050 to actor (mailbox full?)
+2026-11-29T05:31:12.906488Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10080 to actor (mailbox full?)
+2026-11-29T05:31:12.962368Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10110 to actor (mailbox full?)
+2026-11-29T05:31:13.010496Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10140 to actor (mailbox full?)
+2026-11-29T05:31:13.192554Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10230 to actor (mailbox full?)
+2026-11-29T05:31:13.250888Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10260 to actor (mailbox full?)
+2026-11-29T05:31:13.300121Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10290 to actor (mailbox full?)
+2026-11-29T05:31:13.351692Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10320 to actor (mailbox full?)
+2026-11-29T05:31:13.413510Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10350 to actor (mailbox full?)
+2026-11-29T05:31:13.468568Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10380 to actor (mailbox full?)
+2026-11-29T05:31:13.646516Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10470 to actor (mailbox full?)
+2026-11-29T05:31:13.699098Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10500 to actor (mailbox full?)
+2026-11-29T05:31:13.757350Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10530 to actor (mailbox full?)
+2026-11-29T05:31:13.802746Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10560 to actor (mailbox full?)
+2026-11-29T05:31:13.845527Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10590 to actor (mailbox full?)
+2026-11-29T05:31:13.892964Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10620 to actor (mailbox full?)
+2026-11-29T05:31:13.941519Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10650 to actor (mailbox full?)
+2026-11-29T05:31:13.994585Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10680 to actor (mailbox full?)
+2026-11-29T05:31:14.045562Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10710 to actor (mailbox full?)
+2026-11-29T05:31:14.089939Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=661 total=2016 frame_num=6026
+2026-11-29T05:31:14.196460Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10800 to actor (mailbox full?)
+2026-11-29T05:31:14.251531Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10830 to actor (mailbox full?)
+2026-11-29T05:31:14.407652Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10920 to actor (mailbox full?)
+2026-11-29T05:31:14.452283Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10950 to actor (mailbox full?)
+2026-11-29T05:31:14.496026Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 10980 to actor (mailbox full?)
+2026-11-29T05:31:14.539052Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11010 to actor (mailbox full?)
+2026-11-29T05:31:14.581758Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11040 to actor (mailbox full?)
+2026-11-29T05:31:14.624302Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11070 to actor (mailbox full?)
+2026-11-29T05:31:14.664533Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11100 to actor (mailbox full?)
+2026-11-29T05:31:14.703807Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11130 to actor (mailbox full?)
+2026-11-29T05:31:14.760890Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11160 to actor (mailbox full?)
+2026-11-29T05:31:14.812290Z  INFO cap_gpui::camera_window: camera preview cadence fps="2.9" painted_fps="2.5"
+2026-11-29T05:31:14.908711Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11250 to actor (mailbox full?)
+2026-11-29T05:31:14.954438Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11280 to actor (mailbox full?)
+2026-11-29T05:31:15.003505Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11310 to actor (mailbox full?)
+2026-11-29T05:31:15.055890Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11340 to actor (mailbox full?)
+2026-11-29T05:31:15.098805Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11370 to actor (mailbox full?)
+2026-11-29T05:31:15.269590Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11460 to actor (mailbox full?)
+2026-11-29T05:31:15.315457Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11490 to actor (mailbox full?)
+2026-11-29T05:31:15.366016Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11520 to actor (mailbox full?)
+2026-11-29T05:31:15.414001Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11550 to actor (mailbox full?)
+2026-11-29T05:31:15.456346Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11580 to actor (mailbox full?)
+2026-11-29T05:31:15.501905Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11610 to actor (mailbox full?)
+2026-11-29T05:31:15.553173Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11640 to actor (mailbox full?)
+2026-11-29T05:31:15.604686Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11670 to actor (mailbox full?)
+2026-11-29T05:31:15.747492Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11760 to actor (mailbox full?)
+2026-11-29T05:31:15.794598Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11790 to actor (mailbox full?)
+2026-11-29T05:31:15.846156Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11820 to actor (mailbox full?)
+2026-11-29T05:31:15.896139Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11850 to actor (mailbox full?)
+2026-11-29T05:31:16.071033Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11940 to actor (mailbox full?)
+2026-11-29T05:31:16.115361Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 11970 to actor (mailbox full?)
+2026-11-29T05:31:16.167090Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12000 to actor (mailbox full?)
+2026-11-29T05:31:16.226136Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12030 to actor (mailbox full?)
+2026-11-29T05:31:16.289814Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12060 to actor (mailbox full?)
+2026-11-29T05:31:16.339131Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12090 to actor (mailbox full?)
+2026-11-29T05:31:16.345340Z  WARN cap_recording::sources::microphone: Microphone data timeout, awaiting delivery before keepalive silence is_wireless=false timeout_ms=100 keepalive_after_ms=1000
+2026-11-29T05:31:16.515417Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12180 to actor (mailbox full?)
+2026-11-29T05:31:16.567609Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12210 to actor (mailbox full?)
+2026-11-29T05:31:16.618012Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12240 to actor (mailbox full?)
+2026-11-29T05:31:16.669430Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12270 to actor (mailbox full?)
+2026-11-29T05:31:16.723344Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12300 to actor (mailbox full?)
+2026-11-29T05:31:16.766431Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12330 to actor (mailbox full?)
+2026-11-29T05:31:16.786640Z  INFO cap_recording::sources::microphone: Microphone data resumed after silence stall_ms=441 reconnect_attempts=0
+2026-11-29T05:31:16.817129Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12360 to actor (mailbox full?)
+2026-11-29T05:31:16.879369Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12390 to actor (mailbox full?)
+2026-11-29T05:31:16.928343Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12420 to actor (mailbox full?)
+2026-11-29T05:31:17.143637Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12540 to actor (mailbox full?)
+2026-11-29T05:31:17.184663Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12570 to actor (mailbox full?)
+2026-11-29T05:31:17.233313Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12600 to actor (mailbox full?)
+2026-11-29T05:31:17.284654Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12630 to actor (mailbox full?)
+2026-11-29T05:31:17.424495Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12720 to actor (mailbox full?)
+2026-11-29T05:31:17.470003Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12750 to actor (mailbox full?)
+2026-11-29T05:31:17.523939Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12780 to actor (mailbox full?)
+2026-11-29T05:31:17.567778Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12810 to actor (mailbox full?)
+2026-11-29T05:31:17.612775Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12840 to actor (mailbox full?)
+2026-11-29T05:31:17.662145Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12870 to actor (mailbox full?)
+2026-11-29T05:31:17.712470Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12900 to actor (mailbox full?)
+2026-11-29T05:31:17.841532Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 12990 to actor (mailbox full?)
+2026-11-29T05:31:17.883386Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13020 to actor (mailbox full?)
+2026-11-29T05:31:17.926975Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13050 to actor (mailbox full?)
+2026-11-29T05:31:17.971754Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13080 to actor (mailbox full?)
+2026-11-29T05:31:18.015447Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13110 to actor (mailbox full?)
+2026-11-29T05:31:18.063912Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13140 to actor (mailbox full?)
+2026-11-29T05:31:18.232381Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13230 to actor (mailbox full?)
+2026-11-29T05:31:18.276540Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13260 to actor (mailbox full?)
+2026-11-29T05:31:18.317842Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13290 to actor (mailbox full?)
+2026-11-29T05:31:18.361599Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13320 to actor (mailbox full?)
+2026-11-29T05:31:18.403519Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13350 to actor (mailbox full?)
+2026-11-29T05:31:18.451372Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13380 to actor (mailbox full?)
+2026-11-29T05:31:18.613003Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13470 to actor (mailbox full?)
+2026-11-29T05:31:18.654590Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13500 to actor (mailbox full?)
+2026-11-29T05:31:18.697769Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13530 to actor (mailbox full?)
+2026-11-29T05:31:18.746411Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13560 to actor (mailbox full?)
+2026-11-29T05:31:18.796094Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13590 to actor (mailbox full?)
+2026-11-29T05:31:18.845794Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13620 to actor (mailbox full?)
+2026-11-29T05:31:18.902823Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 13650 to actor (mailbox full?)
+2026-11-29T05:31:19.147324Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=763 total=2779 frame_num=6859
+2026-11-29T05:31:29.027323Z  INFO studio_recording:segment{index=0}:camera-out:{task="mux-video"}: cap_recording::output_pipeline::core: Wall-clock-confirmed forward jump (gap in frame delivery), accepting new baseline stream="video" forward_secs=10.036316392 wall_clock_gap_secs="9.105" last_valid_ms=18800 current_ms=28837 resync_count=0 confirmed_jumps=1
+2026-11-29T05:31:29.032899Z  INFO cap_gpui::camera_window: camera preview cadence fps="1.1" painted_fps="0.9"
+2026-11-29T05:31:29.954295Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=30 total=2809 frame_num=7158
+2026-11-29T05:31:32.086521Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 14610 to actor (mailbox full?)
+2026-11-29T05:31:32.275605Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 14700 to actor (mailbox full?)
+2026-11-29T05:31:32.499851Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 14820 to actor (mailbox full?)
+2026-11-29T05:31:32.554535Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 14850 to actor (mailbox full?)
+2026-11-29T05:31:32.611994Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 14880 to actor (mailbox full?)
+2026-11-29T05:31:32.792730Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 14970 to actor (mailbox full?)
+2026-11-29T05:31:32.844644Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15000 to actor (mailbox full?)
+2026-11-29T05:31:32.901422Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15030 to actor (mailbox full?)
+2026-11-29T05:31:33.084175Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15120 to actor (mailbox full?)
+2026-11-29T05:31:33.141142Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15150 to actor (mailbox full?)
+2026-11-29T05:31:33.195884Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15180 to actor (mailbox full?)
+2026-11-29T05:31:33.268481Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15210 to actor (mailbox full?)
+2026-11-29T05:31:33.436437Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15300 to actor (mailbox full?)
+2026-11-29T05:31:33.503132Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15330 to actor (mailbox full?)
+2026-11-29T05:31:33.683369Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15420 to actor (mailbox full?)
+2026-11-29T05:31:33.739406Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15450 to actor (mailbox full?)
+2026-11-29T05:31:33.907641Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15540 to actor (mailbox full?)
+2026-11-29T05:31:33.965453Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15570 to actor (mailbox full?)
+2026-11-29T05:31:34.027635Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15600 to actor (mailbox full?)
+2026-11-29T05:31:34.043315Z  INFO cap_gpui::camera_window: camera preview cadence fps="91.6" painted_fps="33.1"
+2026-11-29T05:31:34.235454Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15690 to actor (mailbox full?)
+2026-11-29T05:31:34.292206Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15720 to actor (mailbox full?)
+2026-11-29T05:31:34.361326Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15750 to actor (mailbox full?)
+2026-11-29T05:31:34.456783Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15780 to actor (mailbox full?)
+2026-11-29T05:31:34.690436Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15870 to actor (mailbox full?)
+2026-11-29T05:31:34.863183Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15960 to actor (mailbox full?)
+2026-11-29T05:31:34.920461Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 15990 to actor (mailbox full?)
+2026-11-29T05:31:34.979769Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16020 to actor (mailbox full?)
+2026-11-29T05:31:35.016841Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=639 total=3448 frame_num=8373
+2026-11-29T05:31:35.182887Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16110 to actor (mailbox full?)
+2026-11-29T05:31:35.238728Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16140 to actor (mailbox full?)
+2026-11-29T05:31:35.398791Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16230 to actor (mailbox full?)
+2026-11-29T05:31:35.453824Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16260 to actor (mailbox full?)
+2026-11-29T05:31:35.506464Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16290 to actor (mailbox full?)
+2026-11-29T05:31:35.561458Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16320 to actor (mailbox full?)
+2026-11-29T05:31:35.631505Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16350 to actor (mailbox full?)
+2026-11-29T05:31:35.826986Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16440 to actor (mailbox full?)
+2026-11-29T05:31:35.997098Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16530 to actor (mailbox full?)
+2026-11-29T05:31:36.055419Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16560 to actor (mailbox full?)
+2026-11-29T05:31:36.123593Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16590 to actor (mailbox full?)
+2026-11-29T05:31:36.318540Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16680 to actor (mailbox full?)
+2026-11-29T05:31:36.498443Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16770 to actor (mailbox full?)
+2026-11-29T05:31:36.557821Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16800 to actor (mailbox full?)
+2026-11-29T05:31:36.615805Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16830 to actor (mailbox full?)
+2026-11-29T05:31:36.827820Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16920 to actor (mailbox full?)
+2026-11-29T05:31:36.910619Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 16950 to actor (mailbox full?)
+2026-11-29T05:31:37.146439Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17040 to actor (mailbox full?)
+2026-11-29T05:31:37.225456Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17070 to actor (mailbox full?)
+2026-11-29T05:31:37.493943Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17190 to actor (mailbox full?)
+2026-11-29T05:31:37.552907Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17220 to actor (mailbox full?)
+2026-11-29T05:31:37.721871Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17310 to actor (mailbox full?)
+2026-11-29T05:31:37.779593Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17340 to actor (mailbox full?)
+2026-11-29T05:31:37.835672Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17370 to actor (mailbox full?)
+2026-11-29T05:31:38.092266Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17490 to actor (mailbox full?)
+2026-11-29T05:31:38.272413Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17580 to actor (mailbox full?)
+2026-11-29T05:31:38.333337Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17610 to actor (mailbox full?)
+2026-11-29T05:31:38.391313Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17640 to actor (mailbox full?)
+2026-11-29T05:31:38.592095Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17730 to actor (mailbox full?)
+2026-11-29T05:31:38.814058Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17850 to actor (mailbox full?)
+2026-11-29T05:31:38.866920Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17880 to actor (mailbox full?)
+2026-11-29T05:31:38.928329Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 17910 to actor (mailbox full?)
+2026-11-29T05:31:39.121105Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18000 to actor (mailbox full?)
+2026-11-29T05:31:39.181885Z  INFO cap_gpui::camera_window: camera preview cadence fps="4.1" painted_fps="3.5"
+2026-11-29T05:31:39.377553Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18120 to actor (mailbox full?)
+2026-11-29T05:31:39.438338Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18150 to actor (mailbox full?)
+2026-11-29T05:31:39.513937Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18180 to actor (mailbox full?)
+2026-11-29T05:31:39.763110Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18270 to actor (mailbox full?)
+2026-11-29T05:31:39.829141Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18300 to actor (mailbox full?)
+2026-11-29T05:31:40.021072Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18390 to actor (mailbox full?)
+2026-11-29T05:31:40.080383Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18420 to actor (mailbox full?)
+2026-11-29T05:31:40.150483Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18450 to actor (mailbox full?)
+2026-11-29T05:31:40.180366Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=1069 total=4517 frame_num=9526
+2026-11-29T05:31:40.346215Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18540 to actor (mailbox full?)
+2026-11-29T05:31:40.579856Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18660 to actor (mailbox full?)
+2026-11-29T05:31:40.635726Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18690 to actor (mailbox full?)
+2026-11-29T05:31:40.694528Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18720 to actor (mailbox full?)
+2026-11-29T05:31:40.891374Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18810 to actor (mailbox full?)
+2026-11-29T05:31:40.946584Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18840 to actor (mailbox full?)
+2026-11-29T05:31:41.116790Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18930 to actor (mailbox full?)
+2026-11-29T05:31:41.176044Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18960 to actor (mailbox full?)
+2026-11-29T05:31:41.248276Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 18990 to actor (mailbox full?)
+2026-11-29T05:31:41.441567Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19080 to actor (mailbox full?)
+2026-11-29T05:31:41.621086Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19170 to actor (mailbox full?)
+2026-11-29T05:31:41.680187Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19200 to actor (mailbox full?)
+2026-11-29T05:31:41.732433Z  WARN cap_recording::sources::microphone: Microphone data timeout, awaiting delivery before keepalive silence is_wireless=false timeout_ms=100 keepalive_after_ms=1000
+2026-11-29T05:31:41.732673Z  INFO cap_recording::sources::microphone: Microphone data resumed after silence stall_ms=0 reconnect_attempts=0
+2026-11-29T05:31:41.736223Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19230 to actor (mailbox full?)
+2026-11-29T05:31:41.927537Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19320 to actor (mailbox full?)
+2026-11-29T05:31:41.988065Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19350 to actor (mailbox full?)
+2026-11-29T05:31:42.051010Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19380 to actor (mailbox full?)
+2026-11-29T05:31:42.142563Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19410 to actor (mailbox full?)
+2026-11-29T05:31:42.390996Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19500 to actor (mailbox full?)
+2026-11-29T05:31:42.616758Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19590 to actor (mailbox full?)
+2026-11-29T05:31:42.670031Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19620 to actor (mailbox full?)
+2026-11-29T05:31:42.861967Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19710 to actor (mailbox full?)
+2026-11-29T05:31:42.917060Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19740 to actor (mailbox full?)
+2026-11-29T05:31:42.985357Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19770 to actor (mailbox full?)
+2026-11-29T05:31:43.165779Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19860 to actor (mailbox full?)
+2026-11-29T05:31:43.227507Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19890 to actor (mailbox full?)
+2026-11-29T05:31:43.411086Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 19980 to actor (mailbox full?)
+2026-11-29T05:31:43.465574Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20010 to actor (mailbox full?)
+2026-11-29T05:31:43.671550Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20100 to actor (mailbox full?)
+2026-11-29T05:31:43.729501Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20130 to actor (mailbox full?)
+2026-11-29T05:31:43.903192Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20220 to actor (mailbox full?)
+2026-11-29T05:31:43.961861Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20250 to actor (mailbox full?)
+2026-11-29T05:31:44.012477Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20280 to actor (mailbox full?)
+2026-11-29T05:31:44.198751Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20370 to actor (mailbox full?)
+2026-11-29T05:31:44.253544Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20400 to actor (mailbox full?)
+2026-11-29T05:31:44.311300Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20430 to actor (mailbox full?)
+2026-11-29T05:31:44.376786Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20460 to actor (mailbox full?)
+2026-11-29T05:31:44.390412Z  INFO cap_gpui::camera_window: camera preview cadence fps="4.6" painted_fps="3.8"
+2026-11-29T05:31:44.564996Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20550 to actor (mailbox full?)
+2026-11-29T05:31:44.791829Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20640 to actor (mailbox full?)
+2026-11-29T05:31:44.854430Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20670 to actor (mailbox full?)
+2026-11-29T05:31:44.927509Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20700 to actor (mailbox full?)
+2026-11-29T05:31:45.183504Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20790 to actor (mailbox full?)
+2026-11-29T05:31:45.242294Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=1054 total=5571 frame_num=10679
+2026-11-29T05:31:45.373581Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20880 to actor (mailbox full?)
+2026-11-29T05:31:45.428045Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20910 to actor (mailbox full?)
+2026-11-29T05:31:45.486609Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 20940 to actor (mailbox full?)
+2026-11-29T05:31:45.755731Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21060 to actor (mailbox full?)
+2026-11-29T05:31:45.933682Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21150 to actor (mailbox full?)
+2026-11-29T05:31:45.986086Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21180 to actor (mailbox full?)
+2026-11-29T05:31:46.042299Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21210 to actor (mailbox full?)
+2026-11-29T05:31:46.273133Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21330 to actor (mailbox full?)
+2026-11-29T05:31:46.328114Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21360 to actor (mailbox full?)
+2026-11-29T05:31:46.383693Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21390 to actor (mailbox full?)
+2026-11-29T05:31:46.565723Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21480 to actor (mailbox full?)
+2026-11-29T05:31:46.621031Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21510 to actor (mailbox full?)
+2026-11-29T05:31:46.677542Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21540 to actor (mailbox full?)
+2026-11-29T05:31:46.871538Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21630 to actor (mailbox full?)
+2026-11-29T05:31:47.067744Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21720 to actor (mailbox full?)
+2026-11-29T05:31:47.124828Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21750 to actor (mailbox full?)
+2026-11-29T05:31:47.179800Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21780 to actor (mailbox full?)
+2026-11-29T05:31:47.403893Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21870 to actor (mailbox full?)
+2026-11-29T05:31:47.471048Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21900 to actor (mailbox full?)
+2026-11-29T05:31:47.708558Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 21990 to actor (mailbox full?)
+2026-11-29T05:31:47.789979Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22020 to actor (mailbox full?)
+2026-11-29T05:31:47.874159Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22050 to actor (mailbox full?)
+2026-11-29T05:31:48.059881Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22140 to actor (mailbox full?)
+2026-11-29T05:31:48.247418Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22230 to actor (mailbox full?)
+2026-11-29T05:31:48.305373Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22260 to actor (mailbox full?)
+2026-11-29T05:31:48.359210Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22290 to actor (mailbox full?)
+2026-11-29T05:31:48.413809Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22320 to actor (mailbox full?)
+2026-11-29T05:31:48.613567Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22410 to actor (mailbox full?)
+2026-11-29T05:31:48.671179Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22440 to actor (mailbox full?)
+2026-11-29T05:31:48.865083Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22530 to actor (mailbox full?)
+2026-11-29T05:31:48.926078Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22560 to actor (mailbox full?)
+2026-11-29T05:31:49.125646Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22650 to actor (mailbox full?)
+2026-11-29T05:31:49.360598Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22770 to actor (mailbox full?)
+2026-11-29T05:31:49.415681Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22800 to actor (mailbox full?)
+2026-11-29T05:31:49.476379Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22830 to actor (mailbox full?)
+2026-11-29T05:31:49.502704Z  INFO cap_gpui::camera_window: camera preview cadence fps="4.1" painted_fps="3.7"
+2026-11-29T05:31:49.661520Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 22920 to actor (mailbox full?)
+2026-11-29T05:31:49.902032Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23040 to actor (mailbox full?)
+2026-11-29T05:31:49.962449Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23070 to actor (mailbox full?)
+2026-11-29T05:31:50.044257Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23100 to actor (mailbox full?)
+2026-11-29T05:31:50.275894Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23190 to actor (mailbox full?)
+2026-11-29T05:31:50.355055Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23220 to actor (mailbox full?)
+2026-11-29T05:31:50.376489Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=1064 total=6635 frame_num=11833
+2026-11-29T05:31:50.566729Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23310 to actor (mailbox full?)
+2026-11-29T05:31:50.631551Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23340 to actor (mailbox full?)
+2026-11-29T05:31:50.691511Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23370 to actor (mailbox full?)
+2026-11-29T05:31:50.904798Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23460 to actor (mailbox full?)
+2026-11-29T05:31:51.085376Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23550 to actor (mailbox full?)
+2026-11-29T05:31:51.137575Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23580 to actor (mailbox full?)
+2026-11-29T05:31:51.199584Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23610 to actor (mailbox full?)
+2026-11-29T05:31:51.259342Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23640 to actor (mailbox full?)
+2026-11-29T05:31:51.451656Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23730 to actor (mailbox full?)
+2026-11-29T05:31:51.680096Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23850 to actor (mailbox full?)
+2026-11-29T05:31:51.737169Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23880 to actor (mailbox full?)
+2026-11-29T05:31:51.943168Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 23970 to actor (mailbox full?)
+2026-11-29T05:31:52.000892Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24000 to actor (mailbox full?)
+2026-11-29T05:31:52.175270Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24090 to actor (mailbox full?)
+2026-11-29T05:31:52.231400Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24120 to actor (mailbox full?)
+2026-11-29T05:31:52.289147Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24150 to actor (mailbox full?)
+2026-11-29T05:31:52.479438Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24240 to actor (mailbox full?)
+2026-11-29T05:31:52.535827Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24270 to actor (mailbox full?)
+2026-11-29T05:31:52.591295Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24300 to actor (mailbox full?)
+2026-11-29T05:31:52.798494Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24390 to actor (mailbox full?)
+2026-11-29T05:31:52.873126Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24420 to actor (mailbox full?)
+2026-11-29T05:31:52.958908Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24450 to actor (mailbox full?)
+2026-11-29T05:31:53.227446Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24540 to actor (mailbox full?)
+2026-11-29T05:31:53.429545Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24630 to actor (mailbox full?)
+2026-11-29T05:31:53.482883Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24660 to actor (mailbox full?)
+2026-11-29T05:31:53.665995Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24750 to actor (mailbox full?)
+2026-11-29T05:31:53.722298Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24780 to actor (mailbox full?)
+2026-11-29T05:31:53.776619Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24810 to actor (mailbox full?)
+2026-11-29T05:31:54.027365Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 24930 to actor (mailbox full?)
+2026-11-29T05:31:54.231805Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25020 to actor (mailbox full?)
+2026-11-29T05:31:54.289596Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25050 to actor (mailbox full?)
+2026-11-29T05:31:54.353959Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25080 to actor (mailbox full?)
+2026-11-29T05:31:54.534747Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25170 to actor (mailbox full?)
+2026-11-29T05:31:54.589156Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25200 to actor (mailbox full?)
+2026-11-29T05:31:54.595382Z  INFO cap_gpui::camera_window: camera preview cadence fps="5.1" painted_fps="3.9"
+2026-11-29T05:31:54.763847Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25290 to actor (mailbox full?)
+2026-11-29T05:31:54.821596Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25320 to actor (mailbox full?)
+2026-11-29T05:31:54.876747Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25350 to actor (mailbox full?)
+2026-11-29T05:31:54.932564Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25380 to actor (mailbox full?)
+2026-11-29T05:31:54.991019Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25410 to actor (mailbox full?)
+2026-11-29T05:31:55.394365Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25590 to actor (mailbox full?)
+2026-11-29T05:31:55.468465Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25620 to actor (mailbox full?)
+2026-11-29T05:31:55.549664Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25650 to actor (mailbox full?)
+2026-11-29T05:31:55.565198Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=1033 total=7668 frame_num=12987
+2026-11-29T05:31:55.774484Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25740 to actor (mailbox full?)
+2026-11-29T05:31:55.994311Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25830 to actor (mailbox full?)
+2026-11-29T05:31:56.049317Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25860 to actor (mailbox full?)
+2026-11-29T05:31:56.116433Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25890 to actor (mailbox full?)
+2026-11-29T05:31:56.317299Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 25980 to actor (mailbox full?)
+2026-11-29T05:31:56.500454Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26070 to actor (mailbox full?)
+2026-11-29T05:31:56.558971Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26100 to actor (mailbox full?)
+2026-11-29T05:31:56.614751Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26130 to actor (mailbox full?)
+2026-11-29T05:31:56.801524Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26220 to actor (mailbox full?)
+2026-11-29T05:31:56.851506Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26250 to actor (mailbox full?)
+2026-11-29T05:31:56.905342Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26280 to actor (mailbox full?)
+2026-11-29T05:31:57.084783Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26370 to actor (mailbox full?)
+2026-11-29T05:31:57.141501Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26400 to actor (mailbox full?)
+2026-11-29T05:31:57.193722Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26430 to actor (mailbox full?)
+2026-11-29T05:31:57.264555Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26460 to actor (mailbox full?)
+2026-11-29T05:31:57.440628Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26550 to actor (mailbox full?)
+2026-11-29T05:31:57.494802Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26580 to actor (mailbox full?)
+2026-11-29T05:31:57.500578Z  WARN cap_recording::sources::microphone: Microphone data timeout, awaiting delivery before keepalive silence is_wireless=false timeout_ms=100 keepalive_after_ms=1000
+2026-11-29T05:31:57.501453Z  INFO cap_recording::sources::microphone: Microphone data resumed after silence stall_ms=0 reconnect_attempts=0
+2026-11-29T05:31:57.696066Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26670 to actor (mailbox full?)
+2026-11-29T05:31:57.753755Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26700 to actor (mailbox full?)
+2026-11-29T05:31:57.938990Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26790 to actor (mailbox full?)
+2026-11-29T05:31:58.008526Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26820 to actor (mailbox full?)
+2026-11-29T05:31:58.220833Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26910 to actor (mailbox full?)
+2026-11-29T05:31:58.291047Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 26940 to actor (mailbox full?)
+2026-11-29T05:31:58.560705Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27060 to actor (mailbox full?)
+2026-11-29T05:31:58.635900Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27090 to actor (mailbox full?)
+2026-11-29T05:31:58.704367Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27120 to actor (mailbox full?)
+2026-11-29T05:31:58.913524Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27210 to actor (mailbox full?)
+2026-11-29T05:31:58.967010Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27240 to actor (mailbox full?)
+2026-11-29T05:31:58.969420Z  INFO cap_gpui::main_window: auto-record main window while recording visible=false minimized=false
+2026-11-29T05:31:58.969447Z  INFO cap_gpui::main_window: auto-record stop requested
+2026-11-29T05:31:59.151494Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27330 to actor (mailbox full?)
+2026-11-29T05:31:59.205642Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27360 to actor (mailbox full?)
+2026-11-29T05:31:59.258353Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27390 to actor (mailbox full?)
+2026-11-29T05:31:59.515887Z  WARN cap_recording::feeds::camera: Camera callback: failed to send frame 27510 to actor (mailbox full?)
+2026-11-29T05:31:59.533936Z  INFO cap_recording::studio_recording: pipeline shutting down
+2026-11-29T05:31:59.533994Z  INFO studio_recording:segment{index=0}:camera-out:{task="capture-video"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:31:59.534316Z  INFO studio_recording:segment{index=0}:screen-out:{task="capture-video"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:31:59.534372Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video cancelled, draining remaining frames from channel
+2026-11-29T05:31:59.567073Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::sources::screen_capture::linux: Linux X11 capture stopped sent=1801 dropped=0 elapsed_ms=60034
+2026-11-29T05:31:59.570545Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Padded audio tail with silence padding_ms=5 samples=250 audio_end_ms=59344 track_target_ms=59349 target_ms=60039
+2026-11-29T05:31:59.570607Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Audio gap tracking summary at finish silence_insertions=0 total_silence_ms=0 overlap_events=1 overlap_dropped_frames=0 total_overlap_trimmed_ms=5 startup_overlap_trimmed_ms=5
+2026-11-29T05:31:59.570633Z  INFO studio_recording:segment{index=0}:mic-out:{task="mux-audio"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:31:59.570821Z  INFO cap_recording::sources::camera: Camera source finished frame_count=10404 sent_count=10404 dropped_count=0 total_scaled=0 elapsed=60.041803351s
+2026-11-29T05:31:59.575553Z  INFO studio_recording:segment{index=0}:screen-out:{task="x11-capture-thread"}: cap_recording::output_pipeline::core: Task finished
+2026-11-29T05:31:59.576268Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video drain complete: 1 frames processed, 0 errors (limit hit: false) in 41.881756ms
+2026-11-29T05:31:59.576304Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video finished after cancellation, total 1781 frames
+2026-11-29T05:31:59.576330Z  INFO studio_recording:segment{index=0}:screen-out:{task="mux-video"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:31:59.604802Z  INFO cap_gpui::camera_window: camera preview cadence fps="6.0" painted_fps="4.4"
+2026-11-29T05:32:00.657629Z  WARN cap_recording::feeds::camera: Camera ingress queue full, frames dropped dropped=891 total=8559 frame_num=14342
+2026-11-29T05:32:01.177911Z  INFO studio_recording:segment{index=0}:camera-out:{task="mux-video"}: cap_recording::output_pipeline::core: mux-video stream ended (rx closed)
+2026-11-29T05:32:01.177971Z  INFO studio_recording:segment{index=0}:camera-out:{task="mux-video"}: cap_recording::output_pipeline::core: Timestamp anomaly statistics stream="video" anomaly_count=0 wall_clock_confirmed_jumps=1 total_backward_skew_secs="0.000" max_backward_skew_secs="0.000" total_forward_skew_secs="10.036" max_forward_skew_secs="10.036" resync_count=0 accumulated_compensation_secs="0.000"
+2026-11-29T05:32:01.178913Z  INFO studio_recording:segment{index=0}:camera-out:{task="mux-video"}: cap_recording::output_pipeline::core: Task finished successfully
+2026-11-29T05:32:01.515627Z  INFO cap_recording::output_pipeline::ffmpeg: Recording finished with minor frame drops total_frames=9989 total_drops=14 drop_rate_pct="0.1%"
+2026-11-29T05:32:01.618506Z  INFO cap_recording::studio_recording: Studio capture pipelines stopped elapsed_ms=2084.532463
+2026-11-29T05:32:01.618569Z  INFO cap_recording::cursor: cursor recorder done
+2026-11-29T05:32:01.621870Z  INFO cap_recording::studio_recording: pipeline shutdown
+2026-11-29T05:32:01.623277Z  INFO cap_gpui::recording: Studio capture shutdown acknowledged; finalization starting
+2026-11-29T05:32:01.623399Z  INFO cap_gpui::session: Studio capture stopped; editor preparation can begin path=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap
+2026-11-29T05:32:01.640138Z  INFO cap_recording::recording_finalization: Found 1 fragmented segments in "/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap" with estimated duration 0ns
+2026-11-29T05:32:01.851201Z  INFO cap_gpui::app_windows: editor window opened path=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap
+2026-11-29T05:32:01.851586Z  INFO cap_gpui::app_windows: preparing editor shell created path=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap
+2026-11-29T05:32:01.851977Z  INFO cap_gpui::editor_preparing: GPUI preparing sources available elapsed_ms=0.258346
+2026-11-29T05:32:01.854031Z  INFO cap_gpui::editor_preparing: GPUI preparing adapter ready elapsed_ms=2.3117929999999998
+2026-11-29T05:32:02.061390Z  INFO cap_gpui::app_windows: preparing editor first frame cycle completed path=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap
+2026-11-29T05:32:02.152160Z  INFO cap_recording::recording_finalization: Found 1 fragmented segments in "/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/.recovery-df761ef6-25b4-4abf-8f90-fdd423bc41d6/staged" with estimated duration 0ns
+2026-11-29T05:32:02.202905Z  INFO cap_recording::recording_finalization: Concatenating 19 M4S display segments with init to "/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/.recovery-df761ef6-25b4-4abf-8f90-fdd423bc41d6/staged/content/segments/segment-0/display.mp4"
+2026-11-29T05:32:02.243390Z  INFO cap_recording::recording_finalization: Validating finalized display video: "/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/.recovery-df761ef6-25b4-4abf-8f90-fdd423bc41d6/staged/content/segments/segment-0/display.mp4"
+2026-11-29T05:32:02.270644Z  INFO cap_gpui::menus: dock visibility synced hide_dock_icon=false panel_visible=false dock_visible=true show=true policy=-1
+2026-11-29T05:32:02.301496Z  INFO cap_recording::recording_finalization: Concatenating 23 M4S camera segments with init to "/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/.recovery-df761ef6-25b4-4abf-8f90-fdd423bc41d6/staged/content/segments/segment-0/camera.mp4"
+2026-11-29T05:32:03.836225Z  INFO cap_recording::recording_finalization: Validating finalized camera video: "/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/.recovery-df761ef6-25b4-4abf-8f90-fdd423bc41d6/staged/content/segments/segment-0/camera.mp4"
+2026-11-29T05:32:03.960358Z  INFO cap_gpui::editor_window: editor frame size output_size=[1248, 694] display=[0.0, 0.3333435, 1248.0, 693.6666] camera=Some([976.0, 422.0, 1216.0, 662.0]) active=true
+2026-11-29T05:32:03.966554Z  INFO cap_gpui::editor_window: Preparing composed frame reached presentation cycle
+2026-11-29T05:32:04.392898Z  INFO cap_recording::recording_finalization: Created project configuration with timeline for finalized recording
+2026-11-29T05:32:04.392936Z  INFO cap_recording::recording_finalization: Successfully finalized fragmented recording at "/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/.recovery-df761ef6-25b4-4abf-8f90-fdd423bc41d6/staged"
+2026-11-29T05:32:05.066811Z  INFO cap_gpui::recording: bridged camera blur into the project config mode="off"
+2026-11-29T05:32:05.067453Z  INFO cap_gpui::recording: Studio stop remux complete elapsed_ms=3444.1574259999998
+2026-11-29T05:32:05.104834Z  INFO cap_gpui::recording: wrote recording thumbnail path=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap/screenshots/display.jpg
+2026-11-29T05:32:05.104870Z  INFO cap_gpui::recording: Studio stop thumbnail complete elapsed_ms=37.351547
+2026-11-29T05:32:05.116850Z  INFO cap_gpui::session: recording finished dir=/tmp/rc064-x1jlhp_4/camera-studio-60-base-0/recordings/xmessage (Window) 2026-11-29 05.30 AM.cap
+2026-11-29T05:32:05.117931Z  INFO cap_gpui::feeds: camera preview parked
