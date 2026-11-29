@@ -1,58 +1,38 @@
 [
  {
-  "name": "pa-pulse",
+  "name": "smoke-pa-pulse",
   "server": "pulseaudio",
   "kind": "pulse",
   "mic": "pulse",
-  "sides": "diag,base,main",
-  "plan": "noop:3x60;unplug:1;camera:1"
+  "sides": "main,head",
+  "plan": "noop:1x60;unplug:1",
+  "extra": "MW_HOTKEY=1"
  },
  {
-  "name": "pa-default",
-  "server": "pulseaudio",
-  "kind": "default",
-  "mic": "default",
-  "sides": "diag,base,main",
-  "plan": "noop:3x60;unplug:1;camera:1"
- },
- {
-  "name": "pa-hw",
-  "server": "pulseaudio",
-  "kind": "hw",
-  "mic": "Loopback",
-  "sides": "diag,base,main",
-  "plan": "noop:3x60;camera:1"
- },
- {
-  "name": "pw-pulse",
-  "server": "pipewire",
-  "kind": "pulse",
-  "mic": "pulse",
-  "sides": "diag,base,main",
-  "plan": "noop:3x60;unplug:1;camera:1"
- },
- {
-  "name": "pw-default",
+  "name": "smoke-pw-speakers",
   "server": "pipewire",
   "kind": "default",
   "mic": "default",
-  "sides": "diag,base,main",
-  "plan": "noop:3x60;unplug:1;camera:1"
+  "sides": "main,head",
+  "plan": "noop:1x60",
+  "extra": "MW_RIG=speakers MW_SYSAUDIO=1"
  },
  {
-  "name": "pw-pipewire",
-  "server": "pipewire",
-  "kind": "pipewire",
-  "mic": "pipewire",
-  "sides": "diag,base,main",
-  "plan": "noop:3x60;unplug:1;camera:1"
+  "name": "smoke-pa-defmon",
+  "server": "pulseaudio",
+  "kind": "default",
+  "mic": "default",
+  "sides": "main,head",
+  "plan": "noop:1x60",
+  "extra": "MW_MONITOR_SOURCE=1"
  },
  {
-  "name": "pw-hw",
-  "server": "pipewire",
+  "name": "smoke-pa-hw",
+  "server": "pulseaudio",
   "kind": "hw",
-  "mic": "Loopback",
-  "sides": "diag,base,main",
-  "plan": "noop:3x60;camera:1"
+  "mic": "auto-hw",
+  "sides": "main,head",
+  "plan": "noop:1x60",
+  "extra": "MW_HOTKEY=1"
  }
 ]
