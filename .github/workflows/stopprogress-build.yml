@@ -1,0 +1,142 @@
+name: Scratch stopprogress builds
+
+on:
+  push:
+    branches:
+      - "ci/stopprogress-*"
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: cap ${{ matrix.arm }}
+    if: ${{ !contains(github.ref_name, 'desktoponly') }}
+    runs-on: blacksmith-8vcpu-windows-2025
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"arm":"head","sha":"ad8e1e5705c69d4df0469f0d32ae87fa7673d21f","check":"0"}]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Select tree
+        shell: bash
+        run: |
+          cp .github/stopprogress/diag_patch.py "$RUNNER_TEMP/diag_patch.py"
+          git -c protocol.version=2 fetch --no-tags --depth 1 "https://github.com/${{ github.repository }}" ${{ matrix.sha }}
+          git checkout -f --detach ${{ matrix.sha }}
+          git rev-parse HEAD
+      - uses: dtolnay/rust-toolchain@1.88.0
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: clippy
+      - uses: ./.github/actions/setup-rust-cache
+        with:
+          target: x86_64-pc-windows-msvc
+          prefix-key: v1-rust-release
+          save-cache: "false"
+      - name: Native dependencies
+        shell: bash
+        env:
+          RUST_TARGET_TRIPLE: x86_64-pc-windows-msvc
+        run: node scripts/setup.js
+      - name: Build plain and diag
+        shell: bash
+        run: |
+          set -euo pipefail
+          package() {
+            out="$RUNNER_TEMP/out/$1"; mkdir -p "$out"
+            cp target/release/cap.exe "$out/"
+            cp target/ffmpeg/bin/*.dll "$out/"
+            git rev-parse HEAD > "$out/head.sha"
+            git diff --stat > "$out/diff.txt"
+          }
+          cargo build --locked --release -p cap
+          package ${{ matrix.arm }}
+          python "$RUNNER_TEMP/diag_patch.py" "$PWD"
+          cargo build --locked --release -p cap
+          package ${{ matrix.arm }}-diag
+          git diff > "$RUNNER_TEMP/out/${{ matrix.arm }}-diag/diag.patch"
+          git checkout -q -- crates
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cap-${{ matrix.arm }}
+          path: ${{ runner.temp }}/out
+          retention-days: 3
+      - name: Head checks
+        if: ${{ matrix.check == '1' }}
+        shell: bash
+        run: |
+          export PATH="$PWD/target/ffmpeg/bin:$PATH"
+          cargo clippy --locked -p cap-recording -p cap --all-targets -- -D warnings 2>&1 | tail -120
+          test ${PIPESTATUS[0]} -eq 0
+          cargo test --locked -p cap-recording --lib late_stop_ -- --nocapture 2>&1 | tail -120
+          test ${PIPESTATUS[0]} -eq 0
+
+  desktop:
+    name: desktop ${{ matrix.arm }}
+    if: ${{ !contains(github.ref_name, 'clionly') }}
+    runs-on: blacksmith-8vcpu-windows-2025
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"arm":"head","sha":"ad8e1e5705c69d4df0469f0d32ae87fa7673d21f"}]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Select tree
+        shell: bash
+        run: |
+          cp .github/stopprogress/diag_patch.py "$RUNNER_TEMP/diag_patch.py"
+          git -c protocol.version=2 fetch --no-tags --depth 1 "https://github.com/${{ github.repository }}" ${{ matrix.sha }}
+          git checkout -f --detach ${{ matrix.sha }}
+          git rev-parse HEAD
+      - name: Allow long paths
+        run: git config --global core.longpaths true
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: ./.github/actions/setup-rust-cache
+        with:
+          target: x86_64-pc-windows-msvc
+          prefix-key: v1-rust-gpui
+          save-cache: "false"
+          workspaces: apps/desktop-gpui -> target
+      - name: Native dependencies
+        shell: bash
+        env:
+          RUST_TARGET_TRIPLE: x86_64-pc-windows-msvc
+        run: node scripts/setup.js
+      - name: Build plain and diag
+        shell: bash
+        run: |
+          set -euo pipefail
+          package() {
+            out="$RUNNER_TEMP/out/$1"; mkdir -p "$out"
+            bin=apps/desktop-gpui/target/x86_64-pc-windows-msvc/release
+            cp "$bin/cap-gpui.exe" "$out/"
+            cp target/ffmpeg/bin/*.dll "$out/"
+            cp target/native-deps/dxc/*.dll "$out/" || true
+            cp target/native-deps/onnxruntime/lib/*.dll "$out/" || true
+            cp target/native-deps/vcruntime/*.dll "$out/" || true
+            git rev-parse HEAD > "$out/head.sha"
+            git diff --stat > "$out/diff.txt"
+          }
+          bash scripts/build-gpui-binary.sh release x86_64-pc-windows-msvc
+          package ${{ matrix.arm }}
+          python "$RUNNER_TEMP/diag_patch.py" "$PWD"
+          bash scripts/build-gpui-binary.sh release x86_64-pc-windows-msvc
+          package ${{ matrix.arm }}-diag
+          git checkout -q -- crates
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: desktop-${{ matrix.arm }}
+          path: ${{ runner.temp }}/out
+          retention-days: 3
