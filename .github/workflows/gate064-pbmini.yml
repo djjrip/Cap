@@ -1,0 +1,54 @@
+name: gate064 export-basic binaries (main vs candidate)
+
+on:
+  push:
+    branches: ["ci/gate064-pbmini"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: blacksmith-6vcpu-macos-15
+    timeout-minutes: 90
+    env:
+      CARGO_INCREMENTAL: "0"
+      RUST_TARGET_TRIPLE: aarch64-apple-darwin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.88.0
+      - name: Native deps
+        run: node scripts/setup.js
+      - name: Base worktree (main 4300ccb68b), same native deps as perf-budget.yml
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/base" 4300ccb68bbd07ed9c08afd1da1d533c76364857
+          ln -s "$GITHUB_WORKSPACE/target" "$RUNNER_TEMP/base/target"
+          mkdir -p "$RUNNER_TEMP/base/.cargo"
+          cp .cargo/config.toml "$RUNNER_TEMP/base/.cargo/config.toml"
+      - name: Build head (candidate)
+        run: python3 scripts/verify/perf-build.py . "$RUNNER_TEMP/perf/head"
+      - name: Build base (main)
+        run: python3 scripts/verify/perf-build.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/perf/base"
+      - name: Package
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/pkg"
+          for s in head base; do
+            mkdir -p "$p/$s/deps"
+            cp "$RUNNER_TEMP"/perf/$s/deps/export-* "$p/$s/deps/"
+            cp -RL "$RUNNER_TEMP/perf/$s/Frameworks" "$p/$s/Frameworks"
+          done
+          git rev-parse HEAD > "$p/head/commit.txt"
+          git -C "$RUNNER_TEMP/base" rev-parse HEAD > "$p/base/commit.txt"
+          ls -la "$p"/*/deps
+          (cd "$p" && tar -czf "$RUNNER_TEMP/pbmini.tgz" .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pbmini
+          path: ${{ runner.temp }}/pbmini.tgz
+          retention-days: 3
+          compression-level: 0
