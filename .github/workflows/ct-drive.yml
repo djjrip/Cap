@@ -1,0 +1,154 @@
+name: Scratch CT drive
+# Temporary branch (deleted after use): drives the apps built by "Scratch CT build" (main and two
+# Notes fix heads) on Linux, Windows and macOS: scratch profiles, a local stub server, the Notes
+# debug hooks, screenshots and the saved files. Nothing ships.
+
+on:
+  push:
+    branches: [ci/ct-drive*]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_RUN: "46228074918"
+  CT_PARTS: "."
+
+jobs:
+  linux:
+    if: contains(github.ref_name, 'lin') || contains(github.ref_name, 'all')
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-desktop-deps
+      - run: |
+          sudo apt-get install -y -qq --no-install-recommends xvfb openbox dbus dbus-x11 pulseaudio fonts-noto-core imagemagick xdotool python3-pil > /dev/null
+          RUST_TARGET_TRIPLE=x86_64-unknown-linux-gnu node scripts/setup.js > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ct-linux-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/app
+          run-id: ${{ env.BUILD_RUN }}
+          github-token: ${{ github.token }}
+      - name: Run
+        run: |
+          chmod +x "$RUNNER_TEMP"/app/cap-gpui-*
+          cat "$RUNNER_TEMP"/app/sha-*.txt
+          export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/target/native-deps/lib"
+          bins=""; for t in base h4640 h4642; do bins="$bins $t=$RUNNER_TEMP/app/cap-gpui-$t"; done
+          Xvfb :99 -screen 0 1600x1000x24 > /dev/null 2>&1 &
+          sleep 2
+          DISPLAY=:99 dbus-run-session -- bash -c 'openbox > /dev/null 2>&1 & pulseaudio --start --exit-idle-time=-1 > /dev/null 2>&1; sleep 1
+            bash "$1/.ct/ct.sh" linux "$2/out" "$3" "$4"' _ "$GITHUB_WORKSPACE" "$RUNNER_TEMP" "$bins" "$CT_PARTS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct-out-linux
+          path: ${{ runner.temp }}/out
+          retention-days: 4
+
+  windows:
+    if: contains(github.ref_name, 'win') || contains(github.ref_name, 'all')
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ct-win-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/app
+          run-id: ${{ env.BUILD_RUN }}
+          github-token: ${{ github.token }}
+      - shell: pwsh
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          $app = "$env:RUNNER_TEMP\app"
+          $workspace = (Get-Content "$app\build-workspace-base.txt" -Raw).Trim()
+          if ($workspace -ne $env:GITHUB_WORKSPACE) {
+            New-Item -ItemType Directory -Force (Split-Path $workspace) | Out-Null
+            cmd /c mklink /J "$workspace" "$env:GITHUB_WORKSPACE"
+            if ($LASTEXITCODE -ne 0) { throw "mklink failed" }
+          }
+          $shaders = Join-Path (Get-Content "$app\build-zed-base.txt" -Raw).Trim() "crates\gpui_windows\src"
+          New-Item -ItemType Directory -Force $shaders | Out-Null
+          Copy-Item "$app\gpui-windows-shaders\*.hlsl" $shaders
+          python -m pip install -q pillow
+      - shell: bash
+        run: node scripts/setup.js
+        env:
+          RUST_TARGET_TRIPLE: x86_64-pc-windows-msvc
+      - name: Run
+        shell: bash
+        run: |
+          cat "$RUNNER_TEMP"/app/sha-*.txt
+          cp target/release/*.dll "$RUNNER_TEMP/app/"
+          bins=""; for t in base h4640 h4642; do bins="$bins $t=$RUNNER_TEMP/app/cap-gpui-$t.exe"; done
+          bash .ct/ct.sh windows "$RUNNER_TEMP/out" "$bins" "$CT_PARTS" || echo "ct.sh exit $?"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct-out-windows
+          path: ${{ runner.temp }}/out
+          retention-days: 4
+
+  mac:
+    if: contains(github.ref_name, 'mac') || contains(github.ref_name, 'all')
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ct-mac-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/tgz
+          run-id: ${{ env.BUILD_RUN }}
+          github-token: ${{ github.token }}
+      - name: Unpack, tools, grants
+        run: |
+          set -euo pipefail
+          S="$RUNNER_TEMP/s"; mkdir -p "$S"
+          for t in "$RUNNER_TEMP"/tgz/*.tgz; do tar xzf "$t" -C "$S"; done
+          cat "$S"/sha-*.txt
+          echo "S=$S" >> "$GITHUB_ENV"
+          python3 -m pip install -q --break-system-packages pillow || python3 -m pip install -q --user pillow
+          cp -R .ct "$S/ct"
+          swiftc -O -o "$S/ct/winframe" .ct/winframe.swift
+          swiftc -O -o "$S/ct/axpress" .ct/axpress.swift
+          U="$HOME/Library/Application Support/com.apple.TCC/TCC.db"; SY="/Library/Application Support/com.apple.TCC/TCC.db"
+          for client in /usr/local/opt/runner/provisioner/provisioner /usr/local/opt/runner/runprovisioner.sh \
+            /opt/hca/hosted-compute-agent /opt/hca/start_hca.sh /bin/bash /bin/zsh /bin/sh \
+            /usr/sbin/screencapture "$S/ct/axpress" "$S/ct/winframe" "$S"/bin/cap-gpui-*; do
+            for service in kTCCServiceScreenCapture kTCCServiceMicrophone kTCCServiceAccessibility kTCCServicePostEvent; do
+              row="'$service','$client',1,2,4,1,NULL,NULL,0,'UNUSED',NULL,0,1687786159,NULL,NULL,'UNUSED',1687786159"
+              sqlite3 "$U" "insert or replace into access values ($row)" 2> /dev/null || true
+              sudo sqlite3 "$SY" "insert or replace into access values ($row)" 2> /dev/null || true
+            done
+          done
+          sudo killall tccd 2> /dev/null || true; killall tccd 2> /dev/null || true; sleep 2
+      - name: Run
+        run: |
+          set +e
+          bins=""; for t in base h4640 h4642; do bins="$bins $t=$S/bin/cap-gpui-$t"; done
+          bash "$S/ct/ct.sh" mac "$RUNNER_TEMP/out" "$bins" "$CT_PARTS"
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct-out-mac
+          path: ${{ runner.temp }}/out
+          retention-days: 4
