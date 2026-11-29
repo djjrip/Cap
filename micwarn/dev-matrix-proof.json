@@ -1,0 +1,173 @@
+[
+ {
+  "name": "pa-defmon-noop",
+  "server": "pulseaudio",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "noop:10x60,2x600",
+  "extra": "MW_MONITOR_SOURCE=1"
+ },
+ {
+  "name": "pa-defreal-noop",
+  "server": "pulseaudio",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "noop:10x60,2x600",
+  "extra": ""
+ },
+ {
+  "name": "pa-pulse-noop",
+  "server": "pulseaudio",
+  "kind": "pulse",
+  "mic": "pulse",
+  "sides": "main,head",
+  "plan": "noop:10x60,2x600",
+  "extra": "MW_HOTKEY=1"
+ },
+ {
+  "name": "pa-defreal-unplug",
+  "server": "pulseaudio",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "unplug:5;camera:3",
+  "extra": ""
+ },
+ {
+  "name": "pa-pulse-unplug",
+  "server": "pulseaudio",
+  "kind": "pulse",
+  "mic": "pulse",
+  "sides": "main,head",
+  "plan": "unplug:5;camera:3",
+  "extra": "MW_HOTKEY=1"
+ },
+ {
+  "name": "pa-defmon-camera",
+  "server": "pulseaudio",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "camera:3",
+  "extra": "MW_MONITOR_SOURCE=1"
+ },
+ {
+  "name": "pa-cpu",
+  "server": "pulseaudio",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "cpu:5",
+  "extra": ""
+ },
+ {
+  "name": "pa-speakers-sysaudio",
+  "server": "pulseaudio",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "noop:2x60",
+  "extra": "MW_RIG=speakers MW_SYSAUDIO=1"
+ },
+ {
+  "name": "pw-defmon-noop",
+  "server": "pipewire",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "noop:10x60,2x600",
+  "extra": "MW_MONITOR_SOURCE=1"
+ },
+ {
+  "name": "pw-defreal-noop",
+  "server": "pipewire",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "noop:10x60,2x600",
+  "extra": ""
+ },
+ {
+  "name": "pw-pulse-noop",
+  "server": "pipewire",
+  "kind": "pulse",
+  "mic": "pulse",
+  "sides": "main,head",
+  "plan": "noop:10x60,2x600",
+  "extra": "MW_HOTKEY=1"
+ },
+ {
+  "name": "pw-defreal-unplug",
+  "server": "pipewire",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "unplug:5;camera:3",
+  "extra": ""
+ },
+ {
+  "name": "pw-pulse-unplug",
+  "server": "pipewire",
+  "kind": "pulse",
+  "mic": "pulse",
+  "sides": "main,head",
+  "plan": "unplug:5;camera:3",
+  "extra": "MW_HOTKEY=1"
+ },
+ {
+  "name": "pw-defmon-camera",
+  "server": "pipewire",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "camera:3",
+  "extra": "MW_MONITOR_SOURCE=1"
+ },
+ {
+  "name": "pw-cpu",
+  "server": "pipewire",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "cpu:5",
+  "extra": ""
+ },
+ {
+  "name": "pw-speakers-sysaudio",
+  "server": "pipewire",
+  "kind": "default",
+  "mic": "default",
+  "sides": "base,main,head",
+  "plan": "noop:2x60",
+  "extra": "MW_RIG=speakers MW_SYSAUDIO=1"
+ },
+ {
+  "name": "pw-pipewire-noop",
+  "server": "pipewire",
+  "kind": "pipewire",
+  "mic": "pipewire",
+  "sides": "main,head",
+  "plan": "noop:10x60,2x600",
+  "extra": "MW_HOTKEY=1"
+ },
+ {
+  "name": "pw-pipewire-unplug",
+  "server": "pipewire",
+  "kind": "pipewire",
+  "mic": "pipewire",
+  "sides": "main,head",
+  "plan": "unplug:5;camera:3",
+  "extra": "MW_HOTKEY=1"
+ },
+ {
+  "name": "pa-hw-noop",
+  "server": "pulseaudio",
+  "kind": "hw",
+  "mic": "auto-hw",
+  "sides": "main,head",
+  "plan": "noop:3x60,1x600;camera:2",
+  "extra": "MW_HOTKEY=1"
+ }
+]
