@@ -1,0 +1,84 @@
+name: gate064 delta Windows CLI matrix (build env x ref)
+
+on:
+  push:
+    branches: ["ci/gate064-cli3"]
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: cli ${{ matrix.ref.name }} ${{ matrix.runner.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - name: w2022
+            os: windows-2022
+          - name: bs2025
+            os: blacksmith-8vcpu-windows-2025
+        ref:
+          - name: v063
+            sha: cap-v0.6.3
+          - name: pin
+            sha: 2bffa46a4de88647354bc162e730e2bce0a12792
+          - name: main
+            sha: 4300ccb68bbd07ed9c08afd1da1d533c76364857
+          - name: cand
+            sha: 9cc0a4122f8fddc2632a2c9ed6fe27a466de4df4
+        exclude:
+          - runner: {name: bs2025, os: blacksmith-8vcpu-windows-2025}
+            ref: {name: pin, sha: 2bffa46a4de88647354bc162e730e2bce0a12792}
+          - runner: {name: bs2025, os: blacksmith-8vcpu-windows-2025}
+            ref: {name: cand, sha: 9cc0a4122f8fddc2632a2c9ed6fe27a466de4df4}
+    runs-on: ${{ matrix.runner.os }}
+    timeout-minutes: 150
+    env:
+      TARGET: x86_64-pc-windows-msvc
+      CARGO_PROFILE_RELEASE_DEBUG: "0"
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.88.0
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Native deps
+        shell: bash
+        env:
+          RUST_TARGET_TRIPLE: x86_64-pc-windows-msvc
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.ref.name }}" = v063 ]; then
+            gh api "repos/${{ github.repository }}/contents/rc064/setup-base.js?ref=ci/gate064-app-probe" -H "Accept: application/vnd.github.raw" > scripts/setup.js
+          fi
+          env -u PSModulePath node scripts/setup.js
+      - name: Build release CLI (as desktop-release.yml)
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          cargo build --release -p cap --target "$TARGET"
+          echo "build seconds $(( $(date +%s) - start ))"
+          rustc -vV; cl 2>&1 | head -1 || true
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          pkg="$RUNNER_TEMP/pkg"; mkdir -p "$pkg/bin"
+          rel="target/$TARGET/release"
+          git rev-parse HEAD > "$pkg/commit.txt"
+          cp "$rel/cap.exe" "$pkg/bin/"
+          for d in target/ffmpeg/bin target/native-deps/dxc target/native-deps/onnxruntime/lib target/native-deps/vcruntime "$rel"; do
+            if [ -d "$d" ]; then find "$d" -maxdepth 1 -iname '*.dll' -exec cp {} "$pkg/bin/" \; ; fi
+          done
+          (cd "$pkg" && tar -czf "../cli-${{ matrix.ref.name }}-${{ matrix.runner.name }}.tgz" .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-${{ matrix.ref.name }}-${{ matrix.runner.name }}
+          path: ${{ runner.temp }}/cli-${{ matrix.ref.name }}-${{ matrix.runner.name }}.tgz
+          retention-days: 5
