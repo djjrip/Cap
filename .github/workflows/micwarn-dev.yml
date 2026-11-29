@@ -1,0 +1,120 @@
+name: micwarn device run (Linux real app)
+
+on:
+  push:
+    branches: ["ci/micwarn-rig"]
+    paths: ["micwarn/dev-trigger"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(jq -c . micwarn/dev-matrix.json)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4300ccb68bbd07ed9c08afd1da1d533c76364857
+          path: cap
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Install Linux desktop dependencies
+        uses: ./cap/.github/actions/install-desktop-deps
+      - name: Download builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dl" "$RUNNER_TEMP/apps" "$RUNNER_TEMP/harness"
+          for side in $(echo "${{ matrix.sides }}" | tr ',' ' '); do
+            if [ "$side" = base ]; then run=45967688916; art=app-linux-base; else run=$(cat micwarn/build-run-id); art=app-linux-$side; fi
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$art" -D "$RUNNER_TEMP/dl/$side"
+            mkdir -p "$RUNNER_TEMP/apps/$side"
+            (cd "$RUNNER_TEMP/apps/$side" && tar -xzf "$RUNNER_TEMP/dl/$side/$art.tgz")
+            echo "$side: $(tr '\n' ' ' < "$RUNNER_TEMP/apps/$side/commit.txt")"
+          done
+          gh run download 45967688916 -R "$GITHUB_REPOSITORY" -n harness-linux -D "$RUNNER_TEMP/dl/harness"
+          (cd "$RUNNER_TEMP/harness" && tar -xzf "$RUNNER_TEMP/dl/harness/harness-linux.tgz")
+      - name: Display
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq xvfb x11-utils xdotool openbox dbus ffmpeg python3-psutil python3-numpy mesa-vulkan-drivers >/dev/null
+          Xvfb :78 -screen 0 1920x1080x24 >/dev/null 2>&1 &
+          sleep 1
+          DISPLAY=:78 openbox >/dev/null 2>&1 &
+          sleep 1
+          DISPLAY=:78 xmessage -geometry 900x500+500+300 "A window to record" >/dev/null 2>&1 &
+          echo "DISPLAY=:78" >> "$GITHUB_ENV"
+          echo "XDG_SESSION_TYPE=x11" >> "$GITHUB_ENV"
+      - name: Sound server
+        run: bash micwarn/audio.sh setup ${{ matrix.server }}
+      - name: Devices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          w="$GITHUB_WORKSPACE/micwarn"
+          {
+            echo "MW_SERVER=${{ matrix.server }}"
+            echo "MW_SIDES=${{ matrix.sides }}"
+            echo "MW_UNPLUG=bash $w/audio.sh unplug"
+            echo "MW_REPLUG=bash $w/audio.sh replug"
+          } >> "$GITHUB_ENV"
+          if [ "${{ matrix.kind }}" = hw ]; then
+            bash micwarn/audio.sh loop-setup
+            echo "MW_STIM=bash $w/audio.sh loop-stim" >> "$GITHUB_ENV"
+          else
+            echo "MW_STIM=bash $w/audio.sh stim" >> "$GITHUB_ENV"
+          fi
+          if echo "${{ matrix.plan }}" | grep -q camera; then
+            sudo apt-get install -y -qq "linux-headers-$(uname -r)" v4l2loopback-dkms v4l-utils >/dev/null
+            sudo modprobe v4l2loopback devices=2 video_nr=42,43 card_label="Cap Test Camera A","Cap Test Camera B" exclusive_caps=1,1
+            sudo udevadm settle --timeout=10
+            sudo chmod 666 /dev/video42 /dev/video43
+            bash micwarn/linux-feeds.sh start
+            echo "MW_CAM_UNPLUG=bash $w/linux-feeds.sh stop" >> "$GITHUB_ENV"
+            echo "MW_CAM_REPLUG=bash $w/linux-feeds.sh start" >> "$GITHUB_ENV"
+          fi
+          if [ -x "$RUNNER_TEMP/apps/main/bin/cap" ]; then
+            LD_LIBRARY_PATH="$RUNNER_TEMP/apps/main/lib" "$RUNNER_TEMP/apps/main/bin/cap" record mics --json | tee "$RUNNER_TEMP/mics.json" || true
+          fi
+          echo "MW_MIC=${{ matrix.mic }}" >> "$GITHUB_ENV"
+          arecord -L | head -40 || true
+      - name: Drive
+        timeout-minutes: 320
+        env:
+          MICWARN_DIAG_ALL: "1"
+        run: |
+          set -uo pipefail
+          dbus-run-session -- env -u WAYLAND_DISPLAY python3 -u micwarn/micdrive.py "$RUNNER_TEMP/apps" "$RUNNER_TEMP/harness" "$GITHUB_WORKSPACE/out/${{ matrix.name }}" "${{ matrix.plan }}"
+      - name: Publish results
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          cp /tmp/pw.log /tmp/wp.log /tmp/pwp.log "out/${{ matrix.name }}/" 2>/dev/null || true
+          git config user.name "micwarn probe"
+          git config user.email "micwarn-probe@users.noreply.github.com"
+          git checkout -q --orphan media
+          git rm -r -q --cached . > /dev/null
+          git add -f "out/${{ matrix.name }}"
+          git commit -q -m "micwarn results ${{ matrix.name }}"
+          git push -q origin "HEAD:refs/heads/ci/micwarn-media-${{ github.run_id }}-${{ matrix.name }}"

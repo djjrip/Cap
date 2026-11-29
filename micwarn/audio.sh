@@ -40,12 +40,12 @@ case $cmd in
   replug)
     id=$(pactl load-module module-null-sink sink_name=capmic sink_properties=device.description=CapMic)
     echo "$id" > "$state"
-    if [ -n "${XDG_RUNTIME_DIR:-}" ] && pactl info | grep -qi pipewire; then
+    if [ "${MW_MONITOR_SOURCE:-}" = 1 ]; then
+      pactl set-default-source capmic.monitor
+    else
       rid=$(pactl load-module module-remap-source source_name=capmic_src master=capmic.monitor source_properties=device.description=CapMicSource)
       echo "$rid" >> "$state"
       pactl set-default-source capmic_src
-    else
-      pactl set-default-source capmic.monitor
     fi
     echo "loaded capmic $(tr '\n' ' ' < "$state")" ;;
   unplug)
