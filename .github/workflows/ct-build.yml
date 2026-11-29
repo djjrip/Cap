@@ -1,0 +1,157 @@
+name: Scratch CT build
+# Temporary branch (deleted after use): builds the real cap-gpui app for main and two Notes fix
+# heads on Linux, Windows and macOS, with debug assertions on so the Notes state hooks run.
+# The ct-drive workflow downloads these and drives the app. Nothing ships.
+
+on:
+  push:
+    branches: [ci/ct-build]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_PROFILE_RELEASE_DEBUG: "0"
+  CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS: "true"
+  CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS: "false"
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm:
+          - { tag: base, sha: 4300ccb68bbd07ed9c08afd1da1d533c76364857 }
+          - { tag: h4640, sha: cba8ac15f44232e41bd47c750b7d9d3992b6725a }
+          - { tag: h4642, sha: 68193197be535464de63482a829b82e9f15909f0 }
+    runs-on: blacksmith-16vcpu-ubuntu-2404
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: git checkout -q -f ${{ matrix.arm.sha }} && git log --oneline -1
+      - uses: ./.github/actions/install-desktop-deps
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: x86_64-unknown-linux-gnu
+      - uses: ./.github/actions/setup-rust-cache
+        with:
+          target: x86_64-unknown-linux-gnu
+          prefix-key: v1-rust-meetings
+          save-cache: "false"
+          workspaces: apps/desktop-gpui -> target
+      - name: Build
+        run: |
+          set -eo pipefail
+          RUST_TARGET_TRIPLE=x86_64-unknown-linux-gnu node scripts/setup.js > /dev/null
+          node scripts/sync-desktop-versions.mjs
+          ./scripts/prepare-gpui-dependency.sh
+          cargo +1.95.0 build --manifest-path apps/desktop-gpui/Cargo.toml --locked --release --bin cap-gpui 2>&1 | tail -2
+          mkdir -p "$RUNNER_TEMP/stage"
+          cp apps/desktop-gpui/target/release/cap-gpui "$RUNNER_TEMP/stage/cap-gpui-${{ matrix.arm.tag }}"
+          git rev-parse HEAD > "$RUNNER_TEMP/stage/sha-${{ matrix.arm.tag }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct-linux-${{ matrix.arm.tag }}
+          path: ${{ runner.temp }}/stage
+          retention-days: 3
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm:
+          - { tag: base, sha: 4300ccb68bbd07ed9c08afd1da1d533c76364857 }
+          - { tag: h4640, sha: cba8ac15f44232e41bd47c750b7d9d3992b6725a }
+          - { tag: h4642, sha: 68193197be535464de63482a829b82e9f15909f0 }
+    runs-on: blacksmith-8vcpu-windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - shell: bash
+        run: git checkout -q -f ${{ matrix.arm.sha }} && git log --oneline -1
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: ./.github/actions/setup-rust-cache
+        with:
+          target: x86_64-pc-windows-msvc
+          prefix-key: v1-rust-meetings
+          save-cache: "false"
+          workspaces: apps/desktop-gpui -> target
+      - name: Build
+        shell: bash
+        run: |
+          set -eo pipefail
+          stage="$RUNNER_TEMP/stage"
+          mkdir -p "$stage/gpui-windows-shaders"
+          RUST_TARGET_TRIPLE=x86_64-pc-windows-msvc node scripts/setup.js > /dev/null
+          node scripts/sync-desktop-versions.mjs
+          ./scripts/prepare-gpui-dependency.sh
+          cargo +1.95.0 build --manifest-path apps/desktop-gpui/Cargo.toml --locked --release --bin cap-gpui 2>&1 | tail -2
+          cp apps/desktop-gpui/target/release/cap-gpui.exe "$stage/cap-gpui-${{ matrix.arm.tag }}.exe"
+          cp ../zed-cap/crates/gpui_windows/src/*.hlsl "$stage/gpui-windows-shaders/"
+          printf '%s' "$GITHUB_WORKSPACE" > "$stage/build-workspace-${{ matrix.arm.tag }}.txt"
+          printf '%s' "$(cd ../zed-cap && pwd -W)" > "$stage/build-zed-${{ matrix.arm.tag }}.txt"
+          git rev-parse HEAD > "$stage/sha-${{ matrix.arm.tag }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct-win-${{ matrix.arm.tag }}
+          path: ${{ runner.temp }}/stage
+          retention-days: 3
+
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm:
+          - { tag: base, sha: 4300ccb68bbd07ed9c08afd1da1d533c76364857 }
+          - { tag: h4640, sha: cba8ac15f44232e41bd47c750b7d9d3992b6725a }
+          - { tag: h4642, sha: 68193197be535464de63482a829b82e9f15909f0 }
+    runs-on: blacksmith-6vcpu-macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: git checkout -q -f ${{ matrix.arm.sha }} && git log --oneline -1
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: aarch64-apple-darwin
+      - uses: ./.github/actions/setup-rust-cache
+        with:
+          target: aarch64-apple-darwin
+          prefix-key: v1-rust-gpui
+          save-cache: "false"
+          workspaces: apps/desktop-gpui -> target
+      - run: node scripts/setup.js
+        env:
+          RUST_TARGET_TRIPLE: aarch64-apple-darwin
+      - name: Build
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/stage"
+          mkdir -p "$stage/bin" "$stage/Frameworks"
+          node scripts/sync-desktop-versions.mjs
+          ./scripts/prepare-gpui-dependency.sh
+          cargo +1.95.0 build --manifest-path apps/desktop-gpui/Cargo.toml --locked --release --bin cap-gpui 2>&1 | tail -2
+          cp apps/desktop-gpui/target/release/cap-gpui "$stage/bin/cap-gpui-${{ matrix.arm.tag }}"
+          codesign --force -s - "$stage/bin/cap-gpui-${{ matrix.arm.tag }}"
+          cp -RL target/Frameworks/Spacedrive.framework "$stage/Frameworks/"
+          git rev-parse HEAD > "$stage/sha-${{ matrix.arm.tag }}.txt"
+          tar -C "$stage" -czf "$RUNNER_TEMP/ct-mac-${{ matrix.arm.tag }}.tgz" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct-mac-${{ matrix.arm.tag }}
+          path: ${{ runner.temp }}/ct-mac-${{ matrix.arm.tag }}.tgz
+          retention-days: 3
