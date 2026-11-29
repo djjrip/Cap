@@ -1,0 +1,82 @@
+name: micwarn scope (default source on a mic-less Linux)
+
+on:
+  push:
+    branches: ["ci/micwarn-rig"]
+    paths: ["micwarn/scope-trigger"]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  ubuntu:
+    name: ubuntu-24.04 ${{ matrix.server }}
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [pulseaudio, pipewire]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Server (desktop defaults, no modules of ours)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-numpy >/dev/null
+          if [ "${{ matrix.server }}" = pulseaudio ]; then
+            sudo apt-get install -y -qq pulseaudio pulseaudio-utils libasound2-plugins alsa-utils ffmpeg >/dev/null
+            pulseaudio --start --exit-idle-time=-1
+          else
+            sudo apt-get install -y -qq pipewire pipewire-pulse wireplumber pipewire-alsa pipewire-bin pulseaudio-utils libasound2-plugins alsa-utils ffmpeg dbus-x11 >/dev/null
+            export XDG_RUNTIME_DIR=/tmp/xdg; mkdir -p $XDG_RUNTIME_DIR; chmod 700 $XDG_RUNTIME_DIR
+            dbus-daemon --session --fork --address="unix:path=$XDG_RUNTIME_DIR/bus"
+            echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+            echo "DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus" >> "$GITHUB_ENV"
+            export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+            nohup pipewire >/tmp/pw.log 2>&1 & sleep 1
+            nohup wireplumber >/tmp/wp.log 2>&1 &
+            nohup pipewire-pulse >/tmp/pwp.log 2>&1 &
+          fi
+          for _ in $(seq 60); do pactl info >/dev/null 2>&1 && break; sleep 0.25; done
+          pactl info | grep -E "Server Name|Default"
+      - name: Scope
+        run: bash micwarn/scope.sh
+      - name: CLI microphone list (main 4300ccb68b)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/app && gh run download "$(cat micwarn/build-run-id)" -R "$GITHUB_REPOSITORY" -n app-linux-main -D /tmp/dl && tar -xzf /tmp/dl/app-linux-main.tgz -C /tmp/app
+          sudo apt-get install -y -qq libegl1 libgbm1 >/dev/null 2>&1 || true
+          LD_LIBRARY_PATH=/tmp/app/lib /tmp/app/bin/cap record mics --json || LD_LIBRARY_PATH=/tmp/app/lib /tmp/app/bin/cap targets mics || true
+
+  fedora:
+    name: fedora ${{ matrix.release }} pipewire
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ["41", "42"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: fedora:${{ matrix.release }}
+    steps:
+      - name: Packages
+        run: dnf install -y -q pipewire pipewire-pulseaudio wireplumber pipewire-alsa pipewire-utils pulseaudio-utils alsa-utils alsa-plugins-pulseaudio ffmpeg-free python3-numpy dbus-daemon procps-ng git >/dev/null
+      - uses: actions/checkout@v4
+      - name: Server
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR=/tmp/xdg; mkdir -p $XDG_RUNTIME_DIR; chmod 700 $XDG_RUNTIME_DIR
+          dbus-daemon --session --fork --address="unix:path=$XDG_RUNTIME_DIR/bus"
+          echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+          echo "DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus" >> "$GITHUB_ENV"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          nohup pipewire >/tmp/pw.log 2>&1 & sleep 1
+          nohup wireplumber >/tmp/wp.log 2>&1 &
+          nohup pipewire-pulse >/tmp/pwp.log 2>&1 &
+          for _ in $(seq 60); do pactl info >/dev/null 2>&1 && break; sleep 0.25; done
+          pactl info | grep -E "Server Name|Default"
+      - name: Scope
+        run: bash micwarn/scope.sh
