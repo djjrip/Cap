@@ -15,6 +15,37 @@
 
 use std::collections::HashMap;
 
+/// How many looks in a row may reuse the previous look's recording sessions
+/// while what plays is unchanged (reading the inputs is about 40% of a look).
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) const RECORDING_REUSE_LOOKS: u32 = 4;
+
+/// What plays in one look, to compare between looks: endpoint, process and
+/// whether it runs. Whether it was heard is left out: that follows the sound,
+/// not who plays.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) fn playing_key(playing: &[Session]) -> Vec<(String, u32, bool)> {
+    let mut key: Vec<_> = playing
+        .iter()
+        .map(|s| (s.endpoint.clone(), s.pid, s.active))
+        .collect();
+    key.sort();
+    key.dedup();
+    key
+}
+
+/// Whether a look may reuse the previous look's recording sessions: what
+/// plays is the same and they were reused fewer than
+/// [`RECORDING_REUSE_LOOKS`] times in a row.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) fn reuse_recording(
+    was: &[(String, u32, bool)],
+    now: &[(String, u32, bool)],
+    reused: u32,
+) -> bool {
+    was == now && reused < RECORDING_REUSE_LOOKS
+}
+
 /// An audio session as the audio system lists it on one endpoint.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Session {
@@ -377,6 +408,42 @@ pub fn choose(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn who_records_is_read_again_when_what_plays_changes_or_after_a_few_looks() {
+        let session = |endpoint: &str, pid: u32, active: bool, heard: bool| Session {
+            endpoint: endpoint.into(),
+            pid,
+            active,
+            heard,
+        };
+        let a = playing_key(&[
+            session("out2", 7, true, true),
+            session("out1", 3, true, false),
+        ]);
+        // Only the sound changed: the same key.
+        let b = playing_key(&[
+            session("out1", 3, true, true),
+            session("out2", 7, true, false),
+        ]);
+        assert_eq!(a, b);
+        assert!(reuse_recording(&a, &b, 0));
+        assert!(reuse_recording(&a, &b, RECORDING_REUSE_LOOKS - 1));
+        assert!(
+            !reuse_recording(&a, &b, RECORDING_REUSE_LOOKS),
+            "read again after a few looks"
+        );
+        let started = playing_key(&[
+            session("out1", 3, true, false),
+            session("out2", 9, true, false),
+        ]);
+        assert!(!reuse_recording(&a, &started, 0), "another program plays");
+        let stopped = playing_key(&[
+            session("out1", 3, false, false),
+            session("out2", 7, true, false),
+        ]);
+        assert!(!reuse_recording(&a, &stopped, 0), "a stream stopped");
+    }
 
     const SPEAKERS: &str = "{0.0.0.00000000}.{speakers}";
     const HEADSET: &str = "{0.0.0.00000000}.{headset}";

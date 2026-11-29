@@ -169,6 +169,9 @@ struct Managers {
     heard: Heard,
     epoch: Option<std::time::Instant>,
     procs: ProcsCache,
+    /// The last look's recording sessions, what played then, and how many
+    /// looks in a row reused them.
+    recording: Option<(Vec<(String, u32, bool)>, Vec<Session>, u32)>,
 }
 
 impl Managers {
@@ -273,10 +276,26 @@ fn look(
     if let Some((id, device)) = outputs.iter().find(|(id, _)| Some(id) == default.as_ref()) {
         managers.sessions(id, device, true, &mut playing);
     }
-    let mut recording = Vec::new();
-    for (id, device) in active_endpoints(enumerator, eCapture) {
-        managers.sessions(&id, &device, false, &mut recording);
-    }
+    // Who records (a call holds the microphone) is read again only when what
+    // plays changed, or every few looks: reading the inputs is about 40% of a
+    // look.
+    let now = crate::call_output::playing_key(&playing);
+    let recording = match managers.recording.take() {
+        Some((was, recording, reused))
+            if crate::call_output::reuse_recording(&was, &now, reused) =>
+        {
+            managers.recording = Some((was, recording.clone(), reused + 1));
+            recording
+        }
+        _ => {
+            let mut recording = Vec::new();
+            for (id, device) in active_endpoints(enumerator, eCapture) {
+                managers.sessions(&id, &device, false, &mut recording);
+            }
+            managers.recording = Some((now, recording.clone(), 0));
+            recording
+        }
+    };
     // Only when a program plays but does not itself record is the process
     // tree needed (a call app's helper playing for it).
     let helpers = playing
