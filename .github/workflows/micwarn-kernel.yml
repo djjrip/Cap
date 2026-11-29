@@ -1,0 +1,27 @@
+name: micwarn kernel (which runners can load snd-aloop)
+
+on:
+  push:
+    branches: ["ci/micwarn-rig"]
+    paths: ["micwarn/kernel-trigger"]
+
+permissions:
+  contents: read
+
+jobs:
+  k:
+    name: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04-arm, blacksmith-4vcpu-ubuntu-2404, blacksmith-4vcpu-ubuntu-2204]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - run: |
+          uname -r
+          sudo modprobe snd-aloop && echo ALOOP_OK || true
+          sudo modprobe snd-dummy && echo DUMMY_OK || true
+          apt-cache policy "linux-modules-extra-$(uname -r)" | head -3 || true
+          sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" >/dev/null 2>&1 && sudo modprobe snd-aloop && echo ALOOP_AFTER_EXTRA_OK || true
+          cat /proc/asound/cards 2>/dev/null || echo "no /proc/asound"
