@@ -241,13 +241,55 @@ impl Managers {
 /// and what plays there. Cheap unless another program is playing to an
 /// output other than the default: only then are the microphone's users and
 /// the process list read.
+thread_local! {
+    static CKPROF: std::cell::RefCell<([u128; 8], u32, [u32; 3])> = const { std::cell::RefCell::new(([0; 8], 0, [0; 3])) };
+}
+fn ckprof(phase: usize, since: &mut std::time::Instant) {
+    let now = std::time::Instant::now();
+    let us = now.duration_since(*since).as_micros();
+    *since = now;
+    CKPROF.with(|c| c.borrow_mut().0[phase] += us);
+}
+fn ckprof_count(slot: usize, n: usize) {
+    CKPROF.with(|c| c.borrow_mut().2[slot] = n as u32);
+}
+fn ckprof_end() {
+    CKPROF.with(|c| {
+        let mut c = c.borrow_mut();
+        c.1 += 1;
+        if c.1 == 30 {
+            let m: Vec<u128> = c.0.iter().map(|v| v / 30).collect();
+            tracing::info!(
+                enum_render = m[0], default = m[1], sessions_other = m[2], sessions_default = m[3],
+                enum_capture = m[4], sessions_capture = m[5], procs = m[6], choose = m[7],
+                renders = c.2[0], captures = c.2[1], sessions = c.2[2],
+                "CKPROF look phases mean_us"
+            );
+            *c = ([0; 8], 0, c.2);
+        }
+    });
+}
+
 fn look(
     enumerator: &IMMDeviceEnumerator,
     managers: &mut Managers,
     chooser: &mut Chooser,
 ) -> (Option<String>, Option<Followed>) {
+    let r = look_inner(enumerator, managers, chooser);
+    ckprof_end();
+    r
+}
+
+fn look_inner(
+    enumerator: &IMMDeviceEnumerator,
+    managers: &mut Managers,
+    chooser: &mut Chooser,
+) -> (Option<String>, Option<Followed>) {
+    let mut ck = std::time::Instant::now();
     managers.next_look();
     let outputs = active_endpoints(enumerator, eRender);
+    ckprof_count(0, outputs.len());
+    ckprof(0, &mut ck);
     let ids: Vec<&str> = outputs.iter().map(|(id, _)| id.as_str()).collect();
     managers.keep_only(&ids);
     if outputs.len() < 2 {
@@ -257,6 +299,7 @@ fn look(
     let default = unsafe { enumerator.GetDefaultAudioEndpoint(eRender, eConsole) }
         .ok()
         .and_then(|device| device_id(&device));
+    ckprof(1, &mut ck);
     let ours = std::process::id();
     let mut playing = Vec::new();
     for (id, device) in outputs
@@ -265,6 +308,7 @@ fn look(
     {
         managers.sessions(id, device, true, &mut playing);
     }
+    ckprof(2, &mut ck);
     let elsewhere = |s: &Session| s.active && s.pid != 0 && s.pid != ours;
     if !playing.iter().any(elsewhere) {
         chooser.reset();
@@ -273,10 +317,16 @@ fn look(
     if let Some((id, device)) = outputs.iter().find(|(id, _)| Some(id) == default.as_ref()) {
         managers.sessions(id, device, true, &mut playing);
     }
+    ckprof(3, &mut ck);
     let mut recording = Vec::new();
-    for (id, device) in active_endpoints(enumerator, eCapture) {
+    let captures = active_endpoints(enumerator, eCapture);
+    ckprof_count(1, captures.len());
+    ckprof(4, &mut ck);
+    for (id, device) in captures {
         managers.sessions(&id, &device, false, &mut recording);
     }
+    ckprof_count(2, playing.len() + recording.len());
+    ckprof(5, &mut ck);
     // Only when a program plays but does not itself record is the process
     // tree needed (a call app's helper playing for it).
     let helpers = playing
@@ -292,12 +342,14 @@ fn look(
     } else {
         &none
     };
+    ckprof(6, &mut ck);
     let choice = chooser.choose(default.as_deref(), &playing, &recording, procs, ours);
     // What plays on the output read: the followed one, or the default.
     let there = choice
         .as_deref()
         .or(default.as_deref())
         .map(|id| followed(id, &playing, &recording, procs, ours));
+    ckprof(7, &mut ck);
     (choice, there)
 }
 
